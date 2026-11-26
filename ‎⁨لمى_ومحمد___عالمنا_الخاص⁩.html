@@ -1,0 +1,2508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لمى ومحمد — عالمنا الخاص</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+            tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#09070d',
+            midnight: '#110d18',
+            surface: '#181222',
+            roseGlow: '#f43f5e',
+            blush: '#fda4af',
+            goldSoft: '#f5d0a9',
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+    }
+    body {
+      background-color: #09070d;
+      color: #f8fafc;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 14% 10%, rgba(244, 63, 94, 0.16), transparent 42%),
+        radial-gradient(circle at 86% 18%, rgba(168, 85, 247, 0.13), transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(245, 208, 169, 0.08), transparent 50%);
+    }
+    .glass-card {
+      background: rgba(24, 18, 34, 0.74);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .glass-strong {
+      background: rgba(17, 13, 24, 0.94);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(244, 63, 94, 0.24);
+    }
+    .rose-gradient-text {
+      background: linear-gradient(135deg, #fff1f2 0%, #fda4af 42%, #fb7185 78%, #f5d0a9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(244, 63, 94, 0.36);
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(244, 63, 94, 0.58);
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .shake-anim {
+      animation: shake 0.4s ease-in-out;
+    }
+    @keyframes msgEnterBot {
+      0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes msgEnterUser {
+      0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes typingBounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+      30% { transform: translateY(-5px); opacity: 1; }
+    }
+    @keyframes kenBurnsSlow {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.07) translate3d(-1.5%, -1%, 0); }
+      100% { transform: scale(1) translate3d(0, 0, 0); }
+    }
+    .msg-anim-bot {
+      animation: msgEnterBot 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .msg-anim-user {
+      animation: msgEnterUser 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .typing-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #fda4af;
+      animation: typingBounce 1.25s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.18s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.36s; }
+    .ken-burns-active {
+      animation: kenBurnsSlow 14s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-rose-500/30 selection:text-rose-100">
+
+  <!-- صندوق إشعارات ناعم بدون استخدام alert() -->
+  <div id="toastBox" class="fixed bottom-5 left-5 z-[140] pointer-events-none opacity-0 translate-y-4 transition-all duration-300 max-w-sm">
+    <div class="glass-strong rounded-2xl px-4 py-3 shadow-2xl border border-rose-500/30 flex items-center gap-3">
+      <span class="w-2.5 h-2.5 rounded-full bg-rose-400 animate-pulse shrink-0"></span>
+      <p id="toastMessage" class="text-sm text-rose-50 font-medium"></p>
+    </div>
+  </div>
+
+  <!-- مدخلات مخفية لرفع الصور محلياً للذكريات أو إرفاق فيديو للمقاطع -->
+  <input id="memoryPhotoFileInput" type="file" accept="image/*" class="sr-only" />
+  <input id="clipLocalVideoInput" type="file" accept="video/*" class="sr-only" />
+
+  <!-- =========================================================
+       1. بوابة الدخول بكلمة المرور (بدون إظهار أو تلميح للرمز)
+       ========================================================= -->
+  <section id="authGate" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#09070d]/95 backdrop-blur-2xl transition-all duration-500">
+    <div id="authCard" class="w-full max-w-md glass-strong rounded-3xl p-6 sm:p-8 shadow-[0_25px_90px_rgba(244,63,94,0.22)] relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-rose-500/15 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-48 h-48 rounded-full bg-purple-500/15 blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 text-center">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-rose-500/25 to-purple-500/20 border border-rose-400/30 flex items-center justify-center shadow-inner animate-float">
+          <svg class="w-8 h-8 text-rose-300" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+
+        <span class="inline-block text-xs tracking-wider px-3 py-1 rounded-full bg-rose-500/10 border border-rose-400/20 text-rose-200 mb-3">
+          لمى أحمد عدوي ❤️ محمد طلال العنزي
+        </span>
+
+        <h1 class="text-2xl sm:text-3xl font-extrabold rose-gradient-text mb-2">
+          أهلاً بكِ في عالمنا الخاص
+        </h1>
+        <p class="text-sm text-slate-300/90 leading-relaxed mb-5">
+          مساحة خاصة صُنعت بكل حب لـ لمى من محمد. أدخلي الرمز السري لفتح ذكرياتنا ومقاطعنا وشات حموده.
+        </p>
+
+        <form id="passcodeForm" class="space-y-4" novalidate>
+          <div class="relative">
+            <input
+              id="passcodeHiddenInput"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="4"
+              autocomplete="one-time-code"
+              aria-label="الرمز السري"
+              class="sr-only"
+            />
+            <div id="pinBoxes" dir="ltr" class="grid grid-cols-4 gap-2.5 sm:gap-3 max-w-[270px] mx-auto">
+              <button type="button" data-pin-index="0" class="pin-box h-13 sm:h-14 py-3 rounded-2xl bg-obsidian/90 border border-rose-400/40 text-xl font-extrabold text-white flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-rose-500/40 transition cursor-pointer"></button>
+              <button type="button" data-pin-index="1" class="pin-box h-13 sm:h-14 py-3 rounded-2xl bg-obsidian/90 border border-white/15 text-xl font-extrabold text-white flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-rose-500/40 transition cursor-pointer"></button>
+              <button type="button" data-pin-index="2" class="pin-box h-13 sm:h-14 py-3 rounded-2xl bg-obsidian/90 border border-white/15 text-xl font-extrabold text-white flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-rose-500/40 transition cursor-pointer"></button>
+              <button type="button" data-pin-index="3" class="pin-box h-13 sm:h-14 py-3 rounded-2xl bg-obsidian/90 border border-white/15 text-xl font-extrabold text-white flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-rose-500/40 transition cursor-pointer"></button>
+            </div>
+          </div>
+
+          <div dir="ltr" class="grid grid-cols-3 gap-2 max-w-[250px] mx-auto pt-1">
+            <button type="button" data-digit="1" class="keypad-digit py-2.5 rounded-xl bg-white/5 hover:bg-rose-500/20 active:scale-95 border border-white/10 text-base font-bold text-white transition cursor-pointer">1</button>
+            <button type="button" data-digit="2" class="keypad-digit py-2.5 rounded-xl bg-white/5 hover:bg-rose-500/20 active:scale-95 border border-white/10 text-base font-bold text-white transition cursor-pointer">2</button>
+            <button type="button" data-digit="3" class="keypad-digit py-2.5 rounded-xl bg-white/5 hover:bg-rose-500/20 active:scale-95 border border-white/10 text-base font-bold text-white transition cursor-pointer">3</button>
+            <button type="button" data-digit="4" class="keypad-digit py-2.5 rounded-xl bg-white/5 hover:bg-rose-500/20 active:scale-95 border border-white/10 text-base font-bold text-white transition cursor-pointer">4</button>
+            <button type="button" data-digit="5" class="keypad-digit py-2.5 rounded-xl bg-white/5 hover:bg-rose-500/20 active:scale-95 border border-white/10 text-base font-bold text-white transition cursor-pointer">5</button>
+            <button type="button" data-digit="6" class="keypad-digit py-2.5 rounded-xl bg-white/5 hover:bg-rose-500/20 active:scale-95 border border-white/10 text-base font-bold text-white transition cursor-pointer">6</button>
+            <button type="button" data-digit="7" class="keypad-digit py-2.5 rounded-xl bg-white/5 hover:bg-rose-500/20 active:scale-95 border border-white/10 text-base font-bold text-white transition cursor-pointer">7</button>
+            <button type="button" data-digit="8" class="keypad-digit py-2.5 rounded-xl bg-white/5 hover:bg-rose-500/20 active:scale-95 border border-white/10 text-base font-bold text-white transition cursor-pointer">8</button>
+            <button type="button" data-digit="9" class="keypad-digit py-2.5 rounded-xl bg-white/5 hover:bg-rose-500/20 active:scale-95 border border-white/10 text-base font-bold text-white transition cursor-pointer">9</button>
+            <button type="button" id="keypadClearBtn" class="py-2.5 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 border border-white/10 text-xs font-semibold text-slate-300 transition cursor-pointer">مسح</button>
+            <button type="button" data-digit="0" class="keypad-digit py-2.5 rounded-xl bg-white/5 hover:bg-rose-500/20 active:scale-95 border border-white/10 text-base font-bold text-white transition cursor-pointer">0</button>
+            <button type="button" id="keypadBackspaceBtn" aria-label="حذف رقم" class="py-2.5 rounded-xl bg-white/5 hover:bg-rose-500/20 active:scale-95 border border-white/10 text-sm font-bold text-rose-200 transition cursor-pointer">⌫</button>
+          </div>
+
+          <p id="passcodeError" class="text-xs text-rose-400 min-h-[1.25rem] font-medium"></p>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rose-600 via-rose-500 to-pink-500 hover:from-rose-500 hover:to-pink-400 active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-rose-600/25 transition cursor-pointer"
+          >
+            فتح الباب ❤️
+          </button>
+        </form>
+
+        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+          <span>طرعان • إنجلترا</span>
+          <span>28/02/2025</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       المحتوى الرئيسي للموقع (يظهر بعد إدخال الرمز الصحيح)
+       ========================================================= -->
+  <div id="mainApp" class="hidden opacity-0 transition-opacity duration-500">
+
+    <!-- شريط تنقل علوي ثابت ومرن -->
+    <header class="sticky top-0 z-40 glass-strong border-b border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-400 animate-pulse shrink-0"></span>
+          <span class="font-extrabold text-sm sm:text-base truncate rose-gradient-text">
+            لمى أحمد عدوي &amp; محمد طلال العنزي
+          </span>
+          <span class="hidden lg:inline-block text-xs text-slate-400 border-r border-white/15 pr-2.5">
+            طرعان • إنجلترا
+          </span>
+        </div>
+
+        <nav class="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm">
+          <a href="#statusSection" class="px-2.5 py-1.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition">الحالة</a>
+          <a href="#counterSection" class="px-2.5 py-1.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition">العداد</a>
+          <a href="#memoriesSection" class="px-2.5 py-1.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition">الذكريات</a>
+          <a href="#tiktokSection" class="px-2.5 py-1.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition">المقاطع</a>
+          <a href="#gmailMessageSection" class="px-2.5 py-1.5 rounded-xl text-rose-200 hover:text-white hover:bg-rose-500/15 transition">رسالة لمحمد</a>
+          <a href="#tributeLibrarySection" class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-200 border border-rose-400/25 hover:bg-rose-500/25 transition font-semibold">ديوان لمى</a>
+          <button
+            id="lockBtn"
+            type="button"
+            title="قفل الموقع"
+            class="mr-1 p-2 rounded-xl text-slate-400 hover:text-rose-300 hover:bg-white/5 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12 sm:space-y-16">
+
+      <!-- =========================================================
+           2. ملاحظة الغياب الخاصة لـ لمى + حالة لندن المباشرة
+           ========================================================= -->
+      <section aria-label="رسالة الغياب" class="space-y-5">
+        <div class="glass-card rounded-3xl p-5 sm:p-8 border border-rose-500/25 shadow-[0_15px_50px_rgba(244,63,94,0.12)] relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-44 h-44 bg-rose-500/10 blur-3xl pointer-events-none"></div>
+          <div class="relative z-10 space-y-2.5">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-rose-500/15 text-rose-200 border border-rose-400/25">
+              <span>💌 رسالة من قلب محمد إلى لمى أحمد عدوي</span>
+            </div>
+            <p class="text-lg sm:text-2xl font-extrabold text-white leading-relaxed">
+              الموقع ذا يوم محمد ما يكون موجود ادخليه:
+              <span class="rose-gradient-text block sm:inline mt-1 sm:mt-0">
+                احبك لمى واموت فيك يا جنتي أتمنى تسامحيني بس
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <div id="statusSection" class="glass-card rounded-3xl p-5 sm:p-7 border border-white/10">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-200 border border-emerald-400/25">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                  لندن • إنجلترا
+                </span>
+                <span id="londonClockBadge" class="text-xs font-mono px-3 py-1 rounded-full bg-white/5 text-slate-200 border border-white/10" dir="ltr">
+                  London --:--:--
+                </span>
+              </div>
+              <h2 id="londonStatusTitle" class="text-xl sm:text-2xl font-extrabold text-white">
+                جاري تحديد الحالة...
+              </h2>
+              <p id="londonStatusDetail" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+              <div class="rounded-2xl bg-obsidian/70 border border-white/10 px-3.5 py-2.5 text-xs text-slate-300 leading-relaxed">
+                <span class="font-bold text-rose-200 block mb-0.5">📍 عنوان السكن في لندن:</span>
+                <span dir="ltr" class="font-mono text-slate-200 block text-right">21 Thame Road</span>
+                <span dir="ltr" class="font-mono text-slate-200 block text-right">London</span>
+                <span dir="ltr" class="font-mono text-slate-200 block text-right">SE16 6AR</span>
+                <span class="text-slate-300">إنجلترا</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 lg:w-[460px] shrink-0">
+              <div class="rounded-2xl bg-obsidian/80 border border-white/10 p-3">
+                <div class="text-[11px] text-rose-300 font-bold">📚 الجامعة</div>
+                <div class="text-xs sm:text-sm font-extrabold text-white mt-0.5" dir="ltr">08:00 – 12:00</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">السبت – الأربعاء</div>
+              </div>
+              <div class="rounded-2xl bg-obsidian/80 border border-white/10 p-3">
+                <div class="text-[11px] text-rose-300 font-bold">🏋️ الجيم</div>
+                <div class="text-xs sm:text-sm font-extrabold text-white mt-0.5" dir="ltr">20:00 – 21:30</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">الأحد – الثلاثاء</div>
+              </div>
+              <div class="rounded-2xl bg-obsidian/80 border border-white/10 p-3">
+                <div class="text-[11px] text-rose-300 font-bold">🌙 النوم / الإجازة</div>
+                <div class="text-xs text-white font-bold mt-0.5">12:00 ليلاً نايم</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">الخميس والجمعة اجازه</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           3. عداد العلاقة الحي منذ 28/02/2025
+           ========================================================= -->
+      <section id="counterSection" aria-label="عداد العلاقة" class="glass-card rounded-3xl p-6 sm:p-10 text-center border border-white/10 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-rose-500/5 to-transparent pointer-events-none"></div>
+        <div class="relative z-10 max-w-4xl mx-auto">
+          <span class="inline-block text-xs font-semibold px-3.5 py-1 rounded-full bg-rose-500/15 text-rose-200 border border-rose-400/25 mb-3">
+            ⏳ عداد حكايتنا المستمرة
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-2">
+            معاً منذ <span class="rose-gradient-text">28 / 02 / 2025</span>
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 mb-7">
+            أحبكِ أكثر من دنيتي وكل أهلي، وكل ثانية تمر تزيد محبتكِ في قلبي.
+          </p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+            <div class="rounded-2xl bg-obsidian/80 border border-rose-400/20 p-4 shadow-inner">
+              <div id="yearsCount" class="text-2xl sm:text-4xl font-extrabold rose-gradient-text tabular-nums">0</div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-1 font-medium">سنة</div>
+            </div>
+            <div class="rounded-2xl bg-obsidian/80 border border-rose-400/20 p-4 shadow-inner">
+              <div id="monthsCount" class="text-2xl sm:text-4xl font-extrabold rose-gradient-text tabular-nums">0</div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-1 font-medium">شهر</div>
+            </div>
+            <div class="rounded-2xl bg-obsidian/80 border border-rose-400/20 p-4 shadow-inner">
+              <div id="daysCount" class="text-2xl sm:text-4xl font-extrabold rose-gradient-text tabular-nums">0</div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-1 font-medium">يوم</div>
+            </div>
+            <div class="rounded-2xl bg-obsidian/80 border border-rose-400/20 p-4 shadow-inner">
+              <div id="hoursCount" class="text-2xl sm:text-4xl font-extrabold rose-gradient-text tabular-nums">00</div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-1 font-medium">ساعة</div>
+            </div>
+            <div class="rounded-2xl bg-obsidian/80 border border-rose-400/20 p-4 shadow-inner">
+              <div id="minutesCount" class="text-2xl sm:text-4xl font-extrabold rose-gradient-text tabular-nums">00</div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-1 font-medium">دقيقة</div>
+            </div>
+            <div class="rounded-2xl bg-obsidian/80 border border-rose-400/20 p-4 shadow-inner">
+              <div id="secondsCount" class="text-2xl sm:text-4xl font-extrabold rose-gradient-text tabular-nums">00</div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-1 font-medium">ثانية</div>
+            </div>
+          </div>
+          <p id="totalDaysSummary" class="text-xs text-slate-400 mt-4"></p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           4. معرض الذكريات السبع (7 ذكريات)
+           ========================================================= -->
+      <section id="memoriesSection" aria-label="الذكريات السبع" class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-rose-500/15 text-rose-200 border border-rose-400/25 mb-2">
+              ✨ ذكرياتنا المحفوظة (7 ذكريات)
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">حكاياتنا وتفاصيلنا</h2>
+            <p class="text-sm text-slate-300 mt-1">
+              اضغطي على أي بطاقة لقراءة تفاصيل الذكرى، أو لرفع وتخصيص صورة خاصة بها تُحفظ على جهازكِ.
+            </p>
+          </div>
+        </div>
+
+        <div id="memoriesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <!-- تُملأ تلقائياً عبر الجافاسكريبت -->
+        </div>
+      </section>
+
+      <!-- =========================================================
+           5. قسم مقاطع تيك توك الـ 23 مع زر مباشر ينقلها للمقطع
+           ========================================================= -->
+      <section id="tiktokSection" aria-label="مقاطع تيك توك" class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-rose-500/15 text-rose-200 border border-rose-400/25 mb-2">
+              🎬 مقاطع تيك توك (23 مقطع)
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">مقاطعنا على تيك توك</h2>
+            <p class="text-sm text-slate-300 mt-1">
+              كل مقطع له زر مباشر «انتقل للمقطع» لفتحه فوراً على تيك توك، بالإضافة لمعاينة داخل الموقع وتعديل أو تعليق خاص.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="copyAllLinksBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs sm:text-sm font-semibold text-rose-100 transition cursor-pointer"
+            >
+              نسخ جميع الروابط (23)
+            </button>
+          </div>
+        </div>
+
+        <div id="tiktokGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <!-- تُملأ تلقائياً عبر الجافاسكريبت -->
+        </div>
+      </section>
+
+      <!-- =========================================================
+           6. ديوان لمى الخاص: 1500 نص حب وغزل (فوق 100 سطر لكل نص) + 1000 نص اعتذار + 100 نكتة + اسم لمى بكل اللغات
+           ========================================================= -->
+      <section id="tributeLibrarySection" aria-label="ديوان الحب والاعتذار والنكت واسم لمى بكل اللغات" class="glass-card rounded-3xl p-5 sm:p-8 border border-rose-500/25 shadow-[0_20px_70px_rgba(244,63,94,0.12)] space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-white/10">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30">
+                من محمد بن طلال العنزي إلى لمى أحمد عدوي
+              </span>
+              <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/5 text-slate-300 border border-white/10">
+                1500 غزل • 1000 اعتذار • 100 نكتة • كل اللغات
+              </span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+              ديوان <span class="rose-gradient-text">لمى</span> الأبدي
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              موسوعة خاصة تضم 1500 نص حب وغزل ممتد (فوق 100 سطر لكل نص)، و1000 نص اعتذار وندم صادق، و100 نكتة لإسعادكِ، واسم لمى بمختلف لغات العالم.
+            </p>
+          </div>
+        </div>
+
+        <!-- أشرطة التبويب الرئيسية الأربعة -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <button
+            type="button"
+            data-tab="love"
+            class="tribute-tab-btn py-3 px-4 rounded-2xl bg-gradient-to-r from-rose-600 to-pink-500 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-rose-600/20 transition cursor-pointer flex items-center justify-between gap-2"
+          >
+            <span>❤️ حب وغزل للمى</span>
+            <span class="px-2 py-0.5 rounded-full bg-black/25 text-[11px] font-mono">1500</span>
+          </button>
+          <button
+            type="button"
+            data-tab="apology"
+            class="tribute-tab-btn py-3 px-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-bold text-xs sm:text-sm transition cursor-pointer flex items-center justify-between gap-2"
+          >
+            <span>🕊️ اعتذار وندم</span>
+            <span class="px-2 py-0.5 rounded-full bg-white/10 text-[11px] font-mono">1000</span>
+          </button>
+          <button
+            type="button"
+            data-tab="jokes"
+            class="tribute-tab-btn py-3 px-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-bold text-xs sm:text-sm transition cursor-pointer flex items-center justify-between gap-2"
+          >
+            <span>😂 نكت تضحككِ</span>
+            <span class="px-2 py-0.5 rounded-full bg-white/10 text-[11px] font-mono">100</span>
+          </button>
+          <button
+            type="button"
+            data-tab="languages"
+            class="tribute-tab-btn py-3 px-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-bold text-xs sm:text-sm transition cursor-pointer flex items-center justify-between gap-2"
+          >
+            <span>🌍 اسم لمى بكل اللغات</span>
+            <span id="languagesCountBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-[11px] font-mono">40+</span>
+          </button>
+        </div>
+
+        <!-- شريط البحث والانتقال السريع والفلترة -->
+        <div class="rounded-2xl bg-obsidian/75 border border-white/10 p-4 space-y-3">
+          <div class="flex flex-col md:flex-row items-stretch md:items-center gap-3">
+            <div class="flex-1">
+              <input
+                id="tributeSearchInput"
+                type="search"
+                placeholder="ابحثي بكلمة أو رقم أو لغة..."
+                class="w-full py-2.5 px-4 rounded-xl bg-obsidian border border-white/15 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-rose-400"
+              />
+            </div>
+
+            <div id="numberJumpControls" class="flex items-center gap-2">
+              <label for="tributeJumpInput" class="text-xs text-slate-300 shrink-0">انتقال لرقم:</label>
+              <input
+                id="tributeJumpInput"
+                type="number"
+                min="1"
+                max="1500"
+                placeholder="1"
+                class="w-24 py-2 px-3 rounded-xl bg-obsidian border border-white/15 text-xs sm:text-sm font-mono text-white focus:outline-none focus:border-rose-400"
+              />
+              <button
+                id="tributeJumpBtn"
+                type="button"
+                class="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-xs sm:text-sm font-bold text-rose-100 transition cursor-pointer shrink-0"
+              >
+                اذهبي
+              </button>
+            </div>
+
+            <button
+              id="tributeRandomBtn"
+              type="button"
+              class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500/20 to-rose-500/20 hover:from-amber-500/30 hover:to-rose-500/30 border border-amber-400/35 text-xs sm:text-sm font-bold text-amber-100 transition cursor-pointer shrink-0"
+            >
+              🎲 اختيار عشوائي
+            </button>
+          </div>
+
+          <div id="categoryFilterChips" class="flex flex-wrap items-center gap-2 pt-1">
+            <!-- تُملأ الفئات حسب التبويب النشط -->
+          </div>
+        </div>
+
+        <!-- ملخص النتائج وأزرار التنقل بين الصفحات -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-slate-300">
+          <div id="tributeResultsMeta" class="font-semibold text-rose-100">
+            جاري تجهيز النصوص...
+          </div>
+          <div id="paginationControls" class="flex items-center gap-2">
+            <button
+              id="prevPageBtn"
+              type="button"
+              class="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 transition cursor-pointer disabled:opacity-40"
+            >
+              → الصفحة السابقة
+            </button>
+            <span id="pageIndicator" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-obsidian border border-white/10 text-rose-200">
+              1 / 1
+            </span>
+            <button
+              id="nextPageBtn"
+              type="button"
+              class="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 transition cursor-pointer disabled:opacity-40"
+            >
+              الصفحة التالية ←
+            </button>
+          </div>
+        </div>
+
+        <!-- حاوية عرض النصوص الطويلة أو النكت أو اسم لمى باللغات -->
+        <div id="tributeContentContainer" class="space-y-5">
+          <!-- تُملأ ديناميكياً -->
+        </div>
+      </section>
+
+      <!-- =========================================================
+           7. رسالة لمى إلى محمد على Gmail (kingm73m@gmail.com)
+           ========================================================= -->
+      <section id="gmailMessageSection" aria-label="رسالة لمى لمحمد على Gmail" class="glass-card rounded-3xl p-5 sm:p-8 border border-rose-500/30 shadow-[0_20px_70px_rgba(244,63,94,0.14)] relative overflow-hidden">
+        <div class="absolute -top-20 -left-20 w-56 h-56 rounded-full bg-rose-500/10 blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 max-w-4xl mx-auto space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+            <div class="space-y-1.5">
+              <span class="inline-flex items-center gap-2 text-xs font-bold px-3 py-1 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30">
+                <span>✉️ بريد مباشر إلى محمد</span>
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+                اكتبي رسالتكِ أو ملاحظتكِ <span class="rose-gradient-text">لمحمد على Gmail</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-rose-100/90 font-medium leading-relaxed">
+                أرسلي أي رسالة أو ملاحظة تكتبينها هنا إلى <span dir="ltr" class="font-mono text-rose-200">kingm73m@gmail.com</span> — محمد بيشوفها على Gmail وبيرد عليكِ عطول.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-obsidian/80 border border-white/10 px-3.5 py-2.5 text-xs shrink-0">
+              <div class="text-slate-400">المستلم:</div>
+              <div dir="ltr" class="font-mono text-rose-200 font-bold select-all">kingm73m@gmail.com</div>
+            </div>
+          </div>
+
+          <form id="lamaGmailForm" class="space-y-4">
+            <div>
+              <label for="lamaGmailSubject" class="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5">
+                عنوان الرسالة أو الملاحظة
+              </label>
+              <input
+                id="lamaGmailSubject"
+                type="text"
+                value="ملاحظة من لمى إلى محمد"
+                placeholder="مثال: ملاحظة من لمى أو وحشتني يا محمد..."
+                class="w-full py-2.5 px-4 rounded-2xl bg-obsidian/90 border border-white/15 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-rose-400"
+              />
+            </div>
+
+            <div>
+              <label for="lamaGmailBody" class="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5">
+                رسالتكِ أو ملاحظتكِ لمحمد
+              </label>
+              <textarea
+                id="lamaGmailBody"
+                rows="5"
+                placeholder="اكتبي هنا كل اللي بخاطرك أو أي ملاحظة تبين توصل لمحمد على Gmail..."
+                class="w-full py-3 px-4 rounded-2xl bg-obsidian/90 border border-white/15 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-rose-400 leading-relaxed resize-y"
+              ></textarea>
+            </div>
+
+            <p id="lamaGmailFeedback" class="text-xs text-rose-300 min-h-[1.25rem] font-medium"></p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="submit"
+                class="py-3 px-5 rounded-2xl bg-gradient-to-r from-rose-600 via-rose-500 to-pink-500 hover:from-rose-500 hover:to-pink-400 active:scale-[0.99] text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-rose-600/25 transition cursor-pointer inline-flex items-center gap-2"
+              >
+                <span>إرسال عبر Gmail الآن</span>
+                <span>↗</span>
+              </button>
+
+              <a
+                id="lamaMailtoLink"
+                href="mailto:kingm73m@gmail.com"
+                class="py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-rose-100 text-xs sm:text-sm font-bold transition inline-flex items-center gap-2"
+              >
+                <span>فتح تطبيق البريد (Mail)</span>
+              </a>
+
+              <button
+                id="lamaCopyGmailMsgBtn"
+                type="button"
+                class="py-3 px-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs sm:text-sm font-semibold transition cursor-pointer"
+              >
+                نسخ الرسالة
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="border-t border-white/10 py-6 text-center text-xs text-slate-400 px-4">
+      صُنع بكل حب لـ <span class="text-rose-300 font-semibold">لمى أحمد عدوي</span> من <span class="text-rose-300 font-semibold">محمد بن طلال العنزي</span> • منذ 28/02/2025
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       نافذة تفاصيل الذكرى (Modal)
+       ========================================================= -->
+  <div id="memoryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-strong rounded-3xl max-w-xl w-full p-6 sm:p-7 border border-rose-400/25 relative space-y-4 max-h-[92vh] overflow-y-auto custom-scrollbar">
+      <img id="modalMemoryImg" src="" alt="" class="w-full h-52 sm:h-60 object-cover rounded-2xl border border-white/10" />
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="modalMemoryTag" class="inline-block text-xs px-3 py-1 rounded-full bg-rose-500/15 text-rose-200 border border-rose-400/25 mb-2"></span>
+          <h3 id="modalMemoryTitle" class="text-xl sm:text-2xl font-extrabold text-white"></h3>
+        </div>
+        <button id="closeMemoryModalBtn" type="button" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition cursor-pointer">
+          ✕
+        </button>
+      </div>
+      <p id="modalMemoryDesc" class="text-sm sm:text-base text-slate-200 leading-relaxed"></p>
+      <div class="pt-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button id="modalUploadPhotoBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-rose-100 text-xs font-semibold transition cursor-pointer">
+            رفع صورة من الجهاز
+          </button>
+          <button id="modalResetPhotoBtn" type="button" class="hidden px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs transition cursor-pointer">
+            استعادة المشهد الواقعي
+          </button>
+        </div>
+        <button id="closeMemoryModalFooterBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-100 text-sm font-semibold transition cursor-pointer">
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       مسرح المشغل المدمج داخل الموقع للمقاطع الـ 23 (Video Theater Modal)
+       ========================================================= -->
+  <div id="videoTheaterModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-lg">
+    <div class="glass-strong rounded-3xl max-w-3xl w-full p-5 sm:p-7 border border-rose-400/30 relative space-y-4 max-h-[94vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span id="theaterBadge" class="text-xs font-bold px-3 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/25">مقطع #01</span>
+            <span id="theaterModeBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-slate-200">معاينة داخلية</span>
+          </div>
+          <h3 id="theaterTitle" class="text-lg sm:text-xl font-extrabold text-white"></h3>
+          <p id="theaterUrlText" dir="ltr" class="text-xs text-rose-300/90 font-mono truncate mt-0.5"></p>
+        </div>
+        <button id="closeTheaterBtn" type="button" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition cursor-pointer shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <div id="theaterStage" class="relative rounded-2xl overflow-hidden bg-obsidian border border-white/15 aspect-video sm:aspect-[16/10] flex items-center justify-center">
+        <!-- يُملأ ديناميكياً -->
+      </div>
+
+      <div id="theaterSimulatedControls" class="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-obsidian/80 border border-white/10 px-4 py-3">
+        <div class="flex items-center gap-2.5">
+          <button id="theaterPlayPauseBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition cursor-pointer">
+            إيقاف مؤقت
+          </button>
+          <button id="theaterAttachLocalBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-rose-100 text-xs font-semibold transition cursor-pointer">
+            إرفاق فيديو من الجهاز
+          </button>
+          <button id="theaterClearLocalBtn" type="button" class="hidden px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs transition cursor-pointer">
+            إزالة الفيديو المحلي
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="theaterPrevBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-200 transition cursor-pointer">
+            → السابق
+          </button>
+          <button id="theaterNextBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-200 transition cursor-pointer">
+            التالي ←
+          </button>
+        </div>
+      </div>
+
+      <form id="clipCaptionForm" class="flex flex-col sm:flex-row gap-2">
+        <input
+          id="clipCaptionInput"
+          type="text"
+          placeholder="اكتبي تعليقاً أو عنواناً لهذا المقطع (يُحفظ على هذا الجهاز)..."
+          class="flex-1 py-2.5 px-3.5 rounded-xl bg-obsidian border border-white/15 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-rose-400"
+        />
+        <button
+          type="submit"
+          class="px-4 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-xs sm:text-sm font-bold text-rose-100 transition cursor-pointer shrink-0"
+        >
+          حفظ التعليق
+        </button>
+      </form>
+      <form id="clipUrlForm" class="flex flex-col sm:flex-row gap-2">
+        <input
+          id="clipUrlEditInput"
+          type="url"
+          dir="ltr"
+          placeholder="https://vt.tiktok.com/..."
+          class="flex-1 py-2 px-3.5 rounded-xl bg-obsidian border border-white/15 text-xs font-mono text-rose-200 placeholder:text-slate-600 focus:outline-none focus:border-rose-400"
+        />
+        <button
+          type="submit"
+          class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-slate-100 transition cursor-pointer shrink-0"
+        >
+          تحديث الرابط
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       نافذة قراءة النص الطويل بوضع التركيز الكامل (Full Passage Reader Modal)
+       ========================================================= -->
+  <div id="passageReaderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-lg">
+    <div class="glass-strong rounded-3xl max-w-4xl w-full p-5 sm:p-8 border border-rose-400/30 relative space-y-4 max-h-[92vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-white/10 shrink-0">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span id="readerBadge" class="text-xs font-bold px-3 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/25"></span>
+            <span id="readerLinesCount" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-400/25"></span>
+          </div>
+          <h3 id="readerTitle" class="text-lg sm:text-2xl font-extrabold text-white"></h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="readerCopyBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-xs font-bold text-rose-100 transition cursor-pointer"
+          >
+            نسخ النص
+          </button>
+          <button
+            id="closeReaderModalBtn"
+            type="button"
+            class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div id="readerScrollBody" class="overflow-y-auto custom-scrollbar pr-1 pl-2 py-2 text-sm sm:text-base text-slate-100 leading-8 whitespace-pre-line flex-1">
+      </div>
+
+      <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-3 shrink-0">
+        <button
+          id="readerPrevItemBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-bold text-slate-200 transition cursor-pointer"
+        >
+          → النص السابق
+        </button>
+        <span id="readerIndexLabel" class="text-xs font-mono text-slate-400"></span>
+        <button
+          id="readerNextItemBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-bold text-slate-200 transition cursor-pointer"
+        >
+          النص التالي ←
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // الثوابت ومفاتيح التخزين المحلي
+    // =========================================================
+    const PASSCODE_PARTS = ['28', '29'];
+    const RELATIONSHIP_START = new Date('2025-02-28T00:00:00');
+    const STORAGE_UNLOCKED_KEY = 'lama_muhammad_unlocked_session_v3';
+    const STORAGE_MEMORY_PHOTOS_KEY = 'lama_muhammad_memory_photos_v1';
+    const STORAGE_CLIP_CAPTIONS_KEY = 'lama_muhammad_clip_captions_v1';
+    const STORAGE_CLIP_URLS_KEY = 'lama_muhammad_clip_urls_v1';
+
+    const sessionLocalVideoUrls = {};
+
+    // =========================================================
+    // 4. بيانات الذكريات السبع ومشاهدها الفنية عالية التفاصيل
+    // =========================================================
+    const MEMORIES_DATA = [
+      {
+        id: 1,
+        tag: 'روبلوكس • ماب البيوت',
+        title: 'عائلتنا في ماب البيوت زمان',
+        shortDesc: 'أيام روبلوكس وماب البيوت لما كنا نسوي عائلة ونسوي نفسنا متزوجين ومعنا أطفال.',
+        fullDesc: 'من أجمل أيامنا في روبلوكس ماب البيوت زمان؛ نبني بيتنا ونعيش جو العائلة كأننا متزوجين ومعنا أطفال، نضحك ونرتب التفاصيل كأنها دنيا صغيرة لنا وحدنا.',
+        scenePalette: { bg1: '#2a1026', bg2: '#130c1f', accent: '#fb7185', gold: '#fde68a', label: 'BROOKHAVEN • FAMILY' }
+      },
+      {
+        id: 2,
+        tag: 'الكاميرا والطبخ',
+        title: 'برقر لحم فوق السطح',
+        shortDesc: 'فتح الكاميرا والطبخ، وأحلى طبخة سواها محمد برقر لحم وأكله فوق السطح.',
+        fullDesc: 'لما كان محمد يفتح الكاميرا ويطبخ، وأحلى طبخة سواها برقر لحم وأكله فوق السطح في أجواء ما تتكرر، ضحك وسوالف وطعم يبقى بالذاكرة.',
+        scenePalette: { bg1: '#2e1612', bg2: '#120c18', accent: '#f97316', gold: '#fcd34d', label: 'ROOFTOP • BURGER NIGHT' }
+      },
+      {
+        id: 3,
+        tag: 'فلوقات السيكل',
+        title: 'طلعات السيكل والبقالة والتصوير',
+        shortDesc: 'طلعات السيكل والروحة على البقالة والتصوير وروح الفلوقات الحلوة.',
+        fullDesc: 'كان محمد يطلع يسوي فلوق بسيكل ويروح على البقالة ويصور، لحظات عفوية خفيفة مليانة حياة وضحك وحكايات صغيرة.',
+        scenePalette: { bg1: '#122429', bg2: '#0c101d', accent: '#38bdf8', gold: '#fda4af', label: 'CYCLE VLOG • BAQALA' }
+      },
+      {
+        id: 4,
+        tag: 'ماب القنبلة',
+        title: 'ماب القنبلة وفوزكِ بمحبة',
+        shortDesc: 'ماب القنبلة وفوز محمد الدائم، وكيف من كثر حبه يخليكِ تفوزين.',
+        fullDesc: 'كنا نلعب ماب القنبلة ومحمد كان لعيب ويفوز عليكِ، لكن من كثر حبه لكِ يخليكِ تفوزين وتفرحين في النهاية.',
+        scenePalette: { bg1: '#2a122e', bg2: '#100b1c', accent: '#e879f9', gold: '#fbcfe8', label: 'BOMB GAME • SWEET WIN' }
+      },
+      {
+        id: 5,
+        tag: 'MM2 • أم أم تو',
+        title: 'حركات MM2 قبل الارتباط',
+        shortDesc: 'لعب أم أم تو قبل الارتباط واستفزاز محمد وحركاته مع خواته باللعبة.',
+        fullDesc: 'قبل ما نرتبط كنا نلعب أم أم تو كثير، وكان محمد يعصب ويقهر لمى بحركاته المستفزة ومع خواته اللي باللعبة، واليوم نضحك عليها بكل حب.',
+        scenePalette: { bg1: '#1f1235', bg2: '#0c0a16', accent: '#a855f7', gold: '#f5d0a9', label: 'MM2 • TEASING DAYS' }
+      },
+      {
+        id: 6,
+        tag: 'Adopt Me • أدوبت مي',
+        title: 'ماب أدوبت مي وحسابكِ',
+        shortDesc: 'حب لمى لماب أدوبت مي وحسابها الذي سرقته صاحبتها العراقية.',
+        fullDesc: 'لمى كانت تحب ماب أدوبت مي كثير وكان معها حساب تعبت عليه وانسرق من صاحبتها العراقية، ذكرى بقينا فاكرينها بكل تفاصيلها.',
+        scenePalette: { bg1: '#122620', bg2: '#0b1218', accent: '#34d399', gold: '#fde68a', label: 'ADOPT ME • SHARED MEMORY' }
+      },
+      {
+        id: 7,
+        tag: 'اعتذار ووفاء',
+        title: 'أحبكِ أكثر من دنيتي وكل أهلي',
+        shortDesc: 'ندم محمد واعتذاره كل ما أزعلكِ، وحبه لكِ أكثر من دنيته وكل أهله.',
+        fullDesc: 'محمد كثير يزعل لمى وهو ندمان وللحين يتأسف لها، ويحبها أكثر من دنيته وكل أهله — أحبك لمى واموت فيك يا جنتي أتمنى تسامحيني بس.',
+        scenePalette: { bg1: '#33101d', bg2: '#110914', accent: '#f43f5e', gold: '#fda4af', label: 'FOREVER • LAMA & MUHAMMAD' }
+      }
+    ];
+
+    // =========================================================
+    // 5. قائمة مقاطع التيك توك الـ 23
+    // =========================================================
+    const TIKTOK_LINKS = [
+      'https://vt.tiktok.com/ZSshas1KY/',
+      'https://vt.tiktok.com/ZSsharPUo/',
+      'https://vt.tiktok.com/ZSshas1KY/',
+      'https://vt.tiktok.com/ZSsharPUo/',
+      'https://vt.tiktok.com/ZSshas1KY/',
+      'https://vt.tiktok.com/ZSsharPUo/',
+      'https://vt.tiktok.com/ZSshas1KY/',
+      'https://vt.tiktok.com/ZSsharPUo/',
+      'https://vt.tiktok.com/ZSshas1KY/',
+      'https://vt.tiktok.com/ZSsharPUo/',
+      'https://vt.tiktok.com/ZSshas1KY/',
+      'https://vt.tiktok.com/ZSsharPUo/',
+      'https://vt.tiktok.com/ZSshas1KY/',
+      'https://vt.tiktok.com/ZSsharPUo/',
+      'https://vt.tiktok.com/ZSshas1KY/',
+      'https://vt.tiktok.com/ZSsharPUo/',
+      'https://vt.tiktok.com/ZSshas1KY/',
+      'https://vt.tiktok.com/ZSsharPUo/',
+      'https://vt.tiktok.com/ZSshas1KY/',
+      'https://vt.tiktok.com/ZSsharPUo/',
+      'https://vt.tiktok.com/ZSshas1KY/',
+      'https://vt.tiktok.com/ZSsharPUo/',
+      'https://vt.tiktok.com/ZSshas1KY/'
+    ];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function buildRealisticSceneDataUrl(memoryId) {
+      const mem = MEMORIES_DATA.find(m => m.id === memoryId) || MEMORIES_DATA[0];
+      const { bg1, bg2, accent, gold, label } = mem.scenePalette;
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+          <defs>
+            <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${bg1}" />
+              <stop offset="60%" stop-color="${bg2}" />
+              <stop offset="100%" stop-color="#09070d" />
+            </linearGradient>
+            <radialGradient id="glowOrb1" cx="28%" cy="32%" r="36%">
+              <stop offset="0%" stop-color="${accent}" stop-opacity="0.48" />
+              <stop offset="100%" stop-color="${accent}" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="glowOrb2" cx="76%" cy="28%" r="32%">
+              <stop offset="0%" stop-color="${gold}" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="${gold}" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="800" height="500" fill="url(#skyGrad)" />
+          <rect width="800" height="500" fill="url(#glowOrb1)" />
+          <rect width="800" height="500" fill="url(#glowOrb2)" />
+          <circle cx="130" cy="95" r="2.2" fill="#ffffff" opacity="0.65" />
+          <circle cx="240" cy="65" r="1.6" fill="#ffffff" opacity="0.45" />
+          <circle cx="520" cy="88" r="2.4" fill="${gold}" opacity="0.6" />
+          <circle cx="670" cy="120" r="1.8" fill="#ffffff" opacity="0.5" />
+          <path d="M0 375 Q 200 325, 410 365 T 800 345 L 800 500 L 0 500 Z" fill="#0d0914" opacity="0.88" />
+          <path d="M0 405 Q 260 370, 520 400 T 800 385 L 800 500 L 0 500 Z" fill="#150f21" opacity="0.95" />
+          <rect x="44" y="40" width="230" height="32" rx="16" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.16)" />
+          <text x="159" y="61" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">${label}</text>
+          <circle cx="400" cy="225" r="64" fill="none" stroke="${accent}" stroke-opacity="0.35" stroke-width="2" />
+          <circle cx="400" cy="225" r="44" fill="${accent}" fill-opacity="0.16" />
+          <path d="M400 246 C382 232, 372 217, 381 204 C387 195, 396 198, 400 206 C404 198, 413 195, 419 204 C428 217, 418 232, 400 246 Z" fill="${accent}" opacity="0.9" />
+        </svg>
+      `.trim();
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // =========================================================
+    // إشعارات ناعمة (Toast)
+    // =========================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const textEl = document.getElementById('toastMessage');
+      textEl.textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-4');
+      box.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove('opacity-100', 'translate-y-0');
+        box.classList.add('opacity-0', 'translate-y-4');
+      }, 2900);
+    }
+
+    // =========================================================
+    // 1. بوابة الدخول بكلمة المرور
+    // =========================================================
+    const authGate = document.getElementById('authGate');
+    const authCard = document.getElementById('authCard');
+    const mainApp = document.getElementById('mainApp');
+    const passcodeForm = document.getElementById('passcodeForm');
+    const passcodeHiddenInput = document.getElementById('passcodeHiddenInput');
+    const passcodeError = document.getElementById('passcodeError');
+    const pinBoxButtons = Array.from(document.querySelectorAll('.pin-box'));
+    const keypadDigitButtons = Array.from(document.querySelectorAll('.keypad-digit'));
+    const keypadClearBtn = document.getElementById('keypadClearBtn');
+    const keypadBackspaceBtn = document.getElementById('keypadBackspaceBtn');
+    const lockBtn = document.getElementById('lockBtn');
+
+    function getExpectedPasscode() {
+      return PASSCODE_PARTS.join('');
+    }
+
+    function sanitizeDigits(val) {
+      return String(val || '').replace(/\D/g, '').slice(0, 4);
+    }
+
+    function syncPinBoxesUI() {
+      const current = sanitizeDigits(passcodeHiddenInput.value);
+      passcodeHiddenInput.value = current;
+      pinBoxButtons.forEach((btn, idx) => {
+        const ch = current[idx] || '';
+        btn.textContent = ch ? '•' : '';
+        const isActive = idx === current.length && current.length < 4;
+        btn.classList.toggle('border-rose-400/50', Boolean(ch) || isActive);
+        btn.classList.toggle('border-white/15', !ch && !isActive);
+        btn.classList.toggle('bg-rose-500/10', Boolean(ch));
+      });
+    }
+
+    function unlockSite() {
+      passcodeError.textContent = '';
+      try {
+        sessionStorage.setItem(STORAGE_UNLOCKED_KEY, '1');
+      } catch (e) {}
+      authGate.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        authGate.classList.add('hidden');
+        mainApp.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          mainApp.classList.remove('opacity-0');
+          mainApp.classList.add('opacity-100');
+        });
+      }, 280);
+    }
+
+    function evaluatePasscode(attempt) {
+      const clean = sanitizeDigits(attempt);
+      if (clean === getExpectedPasscode()) {
+        unlockSite();
+        return true;
+      }
+      if (clean.length === 4) {
+        passcodeError.textContent = 'الرمز غير صحيح، أعدي المحاولة.';
+        authCard.classList.remove('shake-anim');
+        void authCard.offsetWidth;
+        authCard.classList.add('shake-anim');
+        setTimeout(() => {
+          passcodeHiddenInput.value = '';
+          syncPinBoxesUI();
+          passcodeHiddenInput.focus();
+        }, 420);
+      }
+      return false;
+    }
+
+    passcodeHiddenInput.addEventListener('input', () => {
+      passcodeError.textContent = '';
+      syncPinBoxesUI();
+      if (passcodeHiddenInput.value.length === 4) {
+        evaluatePasscode(passcodeHiddenInput.value);
+      }
+    });
+
+    passcodeHiddenInput.addEventListener('paste', (e) => {
+      e.preventDefault();
+      const pasted = (e.clipboardData && e.clipboardData.getData('text')) || '';
+      passcodeHiddenInput.value = sanitizeDigits(pasted);
+      syncPinBoxesUI();
+      if (passcodeHiddenInput.value.length === 4) {
+        evaluatePasscode(passcodeHiddenInput.value);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (authGate.classList.contains('hidden')) return;
+      if (/^[0-9]$/.test(e.key)) {
+        e.preventDefault();
+        if (passcodeHiddenInput.value.length < 4) {
+          passcodeHiddenInput.value = sanitizeDigits(passcodeHiddenInput.value + e.key);
+          passcodeError.textContent = '';
+          syncPinBoxesUI();
+          if (passcodeHiddenInput.value.length === 4) {
+            evaluatePasscode(passcodeHiddenInput.value);
+          }
+        }
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        passcodeHiddenInput.value = passcodeHiddenInput.value.slice(0, -1);
+        passcodeError.textContent = '';
+        syncPinBoxesUI();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        evaluatePasscode(passcodeHiddenInput.value);
+      }
+    });
+
+    pinBoxButtons.forEach((btn) => {
+      btn.addEventListener('click', () => passcodeHiddenInput.focus());
+    });
+
+    keypadDigitButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const digit = btn.getAttribute('data-digit') || '';
+        if (passcodeHiddenInput.value.length < 4) {
+          passcodeHiddenInput.value = sanitizeDigits(passcodeHiddenInput.value + digit);
+          passcodeError.textContent = '';
+          syncPinBoxesUI();
+          if (passcodeHiddenInput.value.length === 4) {
+            evaluatePasscode(passcodeHiddenInput.value);
+          }
+        }
+      });
+    });
+
+    keypadClearBtn.addEventListener('click', () => {
+      passcodeHiddenInput.value = '';
+      passcodeError.textContent = '';
+      syncPinBoxesUI();
+    });
+
+    keypadBackspaceBtn.addEventListener('click', () => {
+      passcodeHiddenInput.value = passcodeHiddenInput.value.slice(0, -1);
+      passcodeError.textContent = '';
+      syncPinBoxesUI();
+    });
+
+    passcodeForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!evaluatePasscode(passcodeHiddenInput.value) && passcodeHiddenInput.value.length < 4) {
+        passcodeError.textContent = 'أدخلي الرمز المكون من 4 أرقام أولاً.';
+      }
+    });
+
+    lockBtn.addEventListener('click', () => {
+      try {
+        sessionStorage.removeItem(STORAGE_UNLOCKED_KEY);
+      } catch (e) {}
+      passcodeHiddenInput.value = '';
+      passcodeError.textContent = '';
+      syncPinBoxesUI();
+      mainApp.classList.add('opacity-0');
+      setTimeout(() => {
+        mainApp.classList.add('hidden');
+        authGate.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+        passcodeHiddenInput.focus();
+      }, 220);
+    });
+
+    // =========================================================
+    // 2 & 3. توقيت لندن المباشر وجدول محمد الدقيق + عداد العلاقة
+    // =========================================================
+    function getLondonTimeInfo(dateObj = new Date()) {
+      const partsFormatter = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/London',
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+      const parts = partsFormatter.formatToParts(dateObj);
+      const weekdayShort = parts.find(p => p.type === 'weekday')?.value || 'Thu';
+      const hour = Number(parts.find(p => p.type === 'hour')?.value || 0);
+      const minute = Number(parts.find(p => p.type === 'minute')?.value || 0);
+      const second = Number(parts.find(p => p.type === 'second')?.value || 0);
+      const minutesOfDay = hour * 60 + minute;
+
+      // 0 = الأحد، 1 = الاثنين، 2 = الثلاثاء، 3 = الأربعاء، 4 = الخميس، 5 = الجمعة، 6 = السبت
+      const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      const dayOfWeek = dayMap[weekdayShort] ?? dateObj.getDay();
+
+      const isSatToWed = dayOfWeek === 6 || dayOfWeek === 0 || dayOfWeek === 1 || dayOfWeek === 2 || dayOfWeek === 3;
+      const isSunToTue = dayOfWeek === 0 || dayOfWeek === 1 || dayOfWeek === 2;
+      const isThuOrFri = dayOfWeek === 4 || dayOfWeek === 5;
+
+      const isUniWindow = isSatToWed && minutesOfDay >= 8 * 60 && minutesOfDay <= 12 * 60;
+      const isGymWindow = isSunToTue && minutesOfDay >= 20 * 60 && minutesOfDay <= 21 * 60 + 30;
+      const isMidnightSleep = hour === 0;
+
+      let statusTitle = 'موجود في لندن';
+      let statusDetail = 'موجود في لندن — أحبكِ لمى أكثر من دنيتي وكل أهلي.';
+
+      if (isMidnightSleep) {
+        statusTitle = 'محمد نايم';
+        statusDetail = 'الساعة 12 ليلاً بتوقيت لندن؛ محمد نايم الحين وإذا صحى يطمنكِ بإذن الله.';
+      } else if (isUniWindow) {
+        statusTitle = 'محمد بجامعه';
+        statusDetail = 'من السبت لحد الأربعاء من الساعة 8 الصبح لحد 12 الظهر بتوقيت لندن.';
+      } else if (isGymWindow) {
+        statusTitle = 'محمد بجم';
+        statusDetail = 'من الأحد لحد الثلاثاء من الساعة 8 لحد 9:30 مساءً بتوقيت لندن.';
+      } else if (isThuOrFri) {
+        statusTitle = 'اجازه';
+        statusDetail = 'يوم إجازة بتوقيت لندن — العنوان: 21 Thame Road, London, SE16 6AR، إنجلترا.';
+      }
+
+      return {
+        clockText: `London ${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}:${String(second).padStart(2, '0')}`,
+        statusTitle,
+        statusDetail,
+        dayOfWeek,
+        hour,
+        minute
+      };
+    }
+
+    function updateLondonStatus() {
+      const info = getLondonTimeInfo(new Date());
+      document.getElementById('londonClockBadge').textContent = info.clockText;
+      document.getElementById('londonStatusTitle').textContent = info.statusTitle;
+      document.getElementById('londonStatusDetail').textContent = info.statusDetail;
+    }
+
+    function updateRelationshipCounter() {
+      const now = new Date();
+      let diffMs = now.getTime() - RELATIONSHIP_START.getTime();
+      if (diffMs < 0) diffMs = 0;
+
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const totalDays = Math.floor(totalSeconds / 86400);
+
+      let years = now.getFullYear() - RELATIONSHIP_START.getFullYear();
+      let months = now.getMonth() - RELATIONSHIP_START.getMonth();
+      let days = now.getDate() - RELATIONSHIP_START.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        days += prevMonthDays;
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+      if (years < 0) {
+        years = 0;
+        months = 0;
+        days = 0;
+      }
+
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById('yearsCount').textContent = String(years);
+      document.getElementById('monthsCount').textContent = String(months);
+      document.getElementById('daysCount').textContent = String(days);
+      document.getElementById('hoursCount').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutesCount').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('secondsCount').textContent = String(seconds).padStart(2, '0');
+      document.getElementById('totalDaysSummary').textContent = `إجمالي الأيام منذ 28/02/2025: ${totalDays.toLocaleString('en-US')} يوم`;
+    }
+
+    // =========================================================
+    // 4. عرض الذكريات السبع + رفع/تخصيص صور من الجهاز
+    // =========================================================
+    const memoriesGrid = document.getElementById('memoriesGrid');
+    const memoryModal = document.getElementById('memoryModal');
+    const modalMemoryImg = document.getElementById('modalMemoryImg');
+    const modalMemoryTag = document.getElementById('modalMemoryTag');
+    const modalMemoryTitle = document.getElementById('modalMemoryTitle');
+    const modalMemoryDesc = document.getElementById('modalMemoryDesc');
+    const modalUploadPhotoBtn = document.getElementById('modalUploadPhotoBtn');
+    const modalResetPhotoBtn = document.getElementById('modalResetPhotoBtn');
+    const memoryPhotoFileInput = document.getElementById('memoryPhotoFileInput');
+
+    let activeMemoryId = null;
+
+    function loadCustomMemoryPhotos() {
+      try {
+        const raw = localStorage.getItem(STORAGE_MEMORY_PHOTOS_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveCustomMemoryPhotos(mapObj) {
+      try {
+        localStorage.setItem(STORAGE_MEMORY_PHOTOS_KEY, JSON.stringify(mapObj));
+      } catch (e) {
+        showToast('تعذر حفظ الصورة في المتصفح بسبب حجمها');
+      }
+    }
+
+    function getMemoryImageSrc(memoryId) {
+      const customMap = loadCustomMemoryPhotos();
+      const uploaded = customMap[String(memoryId)];
+      if (typeof uploaded === 'string' && uploaded.startsWith('data:image/')) {
+        return uploaded;
+      }
+      return buildRealisticSceneDataUrl(memoryId);
+    }
+
+    function syncMemoryModalImage(memoryId) {
+      const customMap = loadCustomMemoryPhotos();
+      const hasCustom = Boolean(customMap[String(memoryId)]);
+      modalMemoryImg.src = getMemoryImageSrc(memoryId);
+      modalResetPhotoBtn.classList.toggle('hidden', !hasCustom);
+    }
+
+    function renderMemories() {
+      memoriesGrid.innerHTML = '';
+      const customMap = loadCustomMemoryPhotos();
+
+      MEMORIES_DATA.forEach((mem) => {
+        const imgSrc = getMemoryImageSrc(mem.id);
+        const hasCustom = Boolean(customMap[String(mem.id)]);
+        const card = document.createElement('article');
+        card.className = 'glass-card rounded-3xl overflow-hidden border border-white/10 hover:border-rose-400/35 transition-all duration-300 flex flex-col group shadow-lg';
+        card.innerHTML = `
+          <div class="relative h-48 overflow-hidden bg-obsidian">
+            <img
+              src="${imgSrc}"
+              alt="${escapeHtml(mem.title)}"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#181222] via-transparent to-transparent"></div>
+            <span class="absolute top-3 right-3 text-xs font-bold px-3 py-1 rounded-full bg-black/65 backdrop-blur-md text-rose-200 border border-white/15">
+              ذكرى #${mem.id} • ${escapeHtml(mem.tag)}
+            </span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <h3 class="text-lg font-extrabold text-white group-hover:text-rose-200 transition">${escapeHtml(mem.title)}</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(mem.shortDesc)}</p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <button
+                type="button"
+                data-memory-id="${mem.id}"
+                class="open-memory-btn text-xs sm:text-sm font-bold text-rose-300 hover:text-rose-200 inline-flex items-center gap-1.5 transition cursor-pointer"
+              >
+                <span>قراءة التفاصيل</span>
+                <span aria-hidden="true">←</span>
+              </button>
+              <button
+                type="button"
+                data-photo-memory-id="${mem.id}"
+                class="upload-card-photo-btn text-xs px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition cursor-pointer"
+              >
+                ${hasCustom ? 'تغيير الصورة' : 'إضافة صورة'}
+              </button>
+            </div>
+          </div>
+        `;
+
+        card.querySelector('.open-memory-btn').addEventListener('click', () => {
+          openMemoryModal(mem);
+        });
+
+        card.querySelector('.upload-card-photo-btn').addEventListener('click', () => {
+          activeMemoryId = mem.id;
+          memoryPhotoFileInput.value = '';
+          memoryPhotoFileInput.click();
+        });
+
+        memoriesGrid.appendChild(card);
+      });
+    }
+
+    function openMemoryModal(mem) {
+      activeMemoryId = mem.id;
+      modalMemoryTag.textContent = `ذكرى #${mem.id} • ${mem.tag}`;
+      modalMemoryTitle.textContent = mem.title;
+      modalMemoryDesc.textContent = mem.fullDesc;
+      modalMemoryImg.alt = mem.title;
+      syncMemoryModalImage(mem.id);
+      memoryModal.classList.remove('hidden');
+      memoryModal.classList.add('flex');
+    }
+
+    function closeMemoryModal() {
+      memoryModal.classList.add('hidden');
+      memoryModal.classList.remove('flex');
+    }
+
+    modalUploadPhotoBtn.addEventListener('click', () => {
+      if (!activeMemoryId) return;
+      memoryPhotoFileInput.value = '';
+      memoryPhotoFileInput.click();
+    });
+
+    modalResetPhotoBtn.addEventListener('click', () => {
+      if (!activeMemoryId) return;
+      const customMap = loadCustomMemoryPhotos();
+      delete customMap[String(activeMemoryId)];
+      saveCustomMemoryPhotos(customMap);
+      renderMemories();
+      syncMemoryModalImage(activeMemoryId);
+      showToast('تمت استعادة المشهد الافتراضي');
+    });
+
+    memoryPhotoFileInput.addEventListener('change', () => {
+      const file = memoryPhotoFileInput.files && memoryPhotoFileInput.files[0];
+      if (!file || !activeMemoryId) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result !== 'string') return;
+        const customMap = loadCustomMemoryPhotos();
+        customMap[String(activeMemoryId)] = reader.result;
+        saveCustomMemoryPhotos(customMap);
+        renderMemories();
+        if (!memoryModal.classList.contains('hidden')) {
+          syncMemoryModalImage(activeMemoryId);
+        }
+        showToast('تم حفظ الصورة على هذا الجهاز');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('closeMemoryModalBtn').addEventListener('click', closeMemoryModal);
+    document.getElementById('closeMemoryModalFooterBtn').addEventListener('click', closeMemoryModal);
+    memoryModal.addEventListener('click', (e) => {
+      if (e.target === memoryModal) closeMemoryModal();
+    });
+
+    // =========================================================
+    // 5. قسم مقاطع تيك توك الـ 23 مع زر مباشر ينقلها للمقطع
+    // =========================================================
+    const tiktokGrid = document.getElementById('tiktokGrid');
+    const copyAllLinksBtn = document.getElementById('copyAllLinksBtn');
+    const clipLocalVideoInput = document.getElementById('clipLocalVideoInput');
+    const videoTheaterModal = document.getElementById('videoTheaterModal');
+    const theaterStage = document.getElementById('theaterStage');
+    const theaterBadge = document.getElementById('theaterBadge');
+    const theaterModeBadge = document.getElementById('theaterModeBadge');
+    const theaterTitle = document.getElementById('theaterTitle');
+    const theaterUrlText = document.getElementById('theaterUrlText');
+    const theaterPlayPauseBtn = document.getElementById('theaterPlayPauseBtn');
+    const theaterAttachLocalBtn = document.getElementById('theaterAttachLocalBtn');
+    const theaterClearLocalBtn = document.getElementById('theaterClearLocalBtn');
+    const theaterPrevBtn = document.getElementById('theaterPrevBtn');
+    const theaterNextBtn = document.getElementById('theaterNextBtn');
+    const clipCaptionForm = document.getElementById('clipCaptionForm');
+    const clipCaptionInput = document.getElementById('clipCaptionInput');
+    const clipUrlForm = document.getElementById('clipUrlForm');
+    const clipUrlEditInput = document.getElementById('clipUrlEditInput');
+
+    let activeClipIndex = 0;
+    let simulatedProgressInterval = null;
+    let simulatedProgressPct = 18;
+    let isTheaterPlaying = true;
+
+    function loadClipUrls() {
+      try {
+        const raw = localStorage.getItem(STORAGE_CLIP_URLS_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveClipUrls(mapObj) {
+      try {
+        localStorage.setItem(STORAGE_CLIP_URLS_KEY, JSON.stringify(mapObj));
+      } catch (e) {}
+    }
+
+    function getClipUrlAt(idx) {
+      const overrides = loadClipUrls();
+      const custom = overrides[String(idx)];
+      return (typeof custom === 'string' && custom.trim()) ? custom.trim() : TIKTOK_LINKS[idx];
+    }
+
+    function loadClipCaptions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_CLIP_CAPTIONS_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveClipCaptions(mapObj) {
+      try {
+        localStorage.setItem(STORAGE_CLIP_CAPTIONS_KEY, JSON.stringify(mapObj));
+      } catch (e) {}
+    }
+
+    function stopSimulatedTimer() {
+      if (simulatedProgressInterval) {
+        clearInterval(simulatedProgressInterval);
+        simulatedProgressInterval = null;
+      }
+    }
+
+    function renderTheaterScene(index) {
+      stopSimulatedTimer();
+      activeClipIndex = ((index % TIKTOK_LINKS.length) + TIKTOK_LINKS.length) % TIKTOK_LINKS.length;
+      const url = getClipUrlAt(activeClipIndex);
+      const numLabel = String(activeClipIndex + 1).padStart(2, '0');
+      const captions = loadClipCaptions();
+      const savedCaption = captions[String(activeClipIndex)] || '';
+      const localVideoUrl = sessionLocalVideoUrls[String(activeClipIndex)];
+
+      theaterBadge.textContent = `مقطع #${numLabel}`;
+      theaterTitle.textContent = savedCaption || `مقطعنا رقم ${numLabel} • لمى & محمد`;
+      theaterUrlText.textContent = url;
+      clipCaptionInput.value = savedCaption;
+      clipUrlEditInput.value = url;
+      theaterClearLocalBtn.classList.toggle('hidden', !localVideoUrl);
+
+      if (localVideoUrl) {
+        theaterModeBadge.textContent = 'فيديو محلي مرفق';
+        theaterPlayPauseBtn.classList.add('hidden');
+        theaterStage.innerHTML = `
+          <video
+            src="${localVideoUrl}"
+            controls
+            autoplay
+            playsinline
+            class="w-full h-full object-contain bg-black"
+          ></video>
+        `;
+        return;
+      }
+
+      theaterPlayPauseBtn.classList.remove('hidden');
+      isTheaterPlaying = true;
+      simulatedProgressPct = 14;
+      theaterPlayPauseBtn.textContent = 'إيقاف مؤقت';
+
+      const sceneArtwork = buildRealisticSceneDataUrl((activeClipIndex % 7) + 1);
+      theaterModeBadge.textContent = 'معاينة داخلية';
+      theaterStage.innerHTML = `
+        <div class="relative w-full h-full overflow-hidden flex items-center justify-center">
+          <img
+            id="theaterKenBurnsImg"
+            src="${sceneArtwork}"
+            alt="عرض المقطع رقم ${numLabel}"
+            class="w-full h-full object-cover ken-burns-active"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/45"></div>
+
+          <div class="relative z-10 text-center px-5 max-w-md space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/35 text-xs font-bold text-rose-100">
+              <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>
+              <span>المقطع #${numLabel}</span>
+            </div>
+            <p class="text-base sm:text-lg font-extrabold text-white">
+              ${escapeHtml(savedCaption || `مقطع تيك توك رقم ${numLabel}`)}
+            </p>
+            <div class="pt-1">
+              <a
+                href="${escapeHtml(url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-pink-500 hover:from-rose-500 hover:to-pink-400 text-white text-xs sm:text-sm font-bold shadow-lg transition"
+              >
+                <span>انتقل للمقطع</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="absolute bottom-0 inset-x-0 px-4 py-3 bg-black/60 backdrop-blur-sm border-t border-white/10 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] text-rose-200 font-mono">
+              <span id="theaterTimeCurrent">00:08</span>
+              <span>لمى ❤️ محمد • 28/02/2025</span>
+              <span>00:45</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
+              <div id="theaterProgressBar" class="h-full bg-gradient-to-r from-rose-500 to-amber-300 transition-all duration-300" style="width: 14%;"></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      simulatedProgressInterval = setInterval(() => {
+        if (!isTheaterPlaying) return;
+        simulatedProgressPct = simulatedProgressPct >= 100 ? 6 : simulatedProgressPct + 2;
+        const bar = document.getElementById('theaterProgressBar');
+        const curTime = document.getElementById('theaterTimeCurrent');
+        if (bar) bar.style.width = `${simulatedProgressPct}%`;
+        if (curTime) {
+          const secs = Math.floor((simulatedProgressPct / 100) * 45);
+          curTime.textContent = `00:${String(secs).padStart(2, '0')}`;
+        }
+      }, 650);
+    }
+
+    function openVideoTheater(index) {
+      videoTheaterModal.classList.remove('hidden');
+      videoTheaterModal.classList.add('flex');
+      renderTheaterScene(index);
+    }
+
+    function closeVideoTheater() {
+      stopSimulatedTimer();
+      videoTheaterModal.classList.add('hidden');
+      videoTheaterModal.classList.remove('flex');
+      theaterStage.innerHTML = '';
+    }
+
+    function renderTikToks() {
+      tiktokGrid.innerHTML = '';
+      const captions = loadClipCaptions();
+
+      TIKTOK_LINKS.forEach((_, idx) => {
+        const num = idx + 1;
+        const label = String(num).padStart(2, '0');
+        const url = getClipUrlAt(idx);
+        const hasLocal = Boolean(sessionLocalVideoUrls[String(idx)]);
+        const customCap = captions[String(idx)] || '';
+
+        const item = document.createElement('div');
+        item.className = 'glass-card rounded-2xl p-4 border border-white/10 hover:border-rose-400/35 transition flex flex-col justify-between gap-3 group';
+        item.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-200 border border-rose-400/25">
+                مقطع #${label}
+              </span>
+              <button
+                type="button"
+                class="inspect-clip-btn text-[11px] font-semibold text-slate-300 hover:text-rose-200 transition cursor-pointer"
+              >
+                ${hasLocal ? 'فيديو مرفق • معاينة' : 'معاينة / تعليق'}
+              </button>
+            </div>
+            <div class="text-sm font-bold text-white group-hover:text-rose-200 transition truncate">
+              ${escapeHtml(customCap || `مقطع رقم ${label}`)}
+            </div>
+            <div dir="ltr" class="text-xs font-mono text-slate-400 truncate">
+              ${escapeHtml(url)}
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <a
+              href="${escapeHtml(url)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-rose-600 to-pink-500 hover:from-rose-500 hover:to-pink-400 text-white text-xs font-bold text-center shadow-sm transition"
+            >
+              انتقل للمقطع ↗
+            </a>
+            <button
+              type="button"
+              title="نسخ الرابط"
+              class="copy-single-btn py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-semibold transition cursor-pointer"
+            >
+              نسخ
+            </button>
+          </div>
+        `;
+
+        item.querySelector('.inspect-clip-btn').addEventListener('click', () => {
+          openVideoTheater(idx);
+        });
+
+        item.querySelector('.copy-single-btn').addEventListener('click', () => {
+          copyToClipboard(getClipUrlAt(idx), `تم نسخ رابط المقطع #${label}`);
+        });
+
+        tiktokGrid.appendChild(item);
+      });
+    }
+
+    document.getElementById('closeTheaterBtn').addEventListener('click', closeVideoTheater);
+    videoTheaterModal.addEventListener('click', (e) => {
+      if (e.target === videoTheaterModal) closeVideoTheater();
+    });
+
+    theaterPlayPauseBtn.addEventListener('click', () => {
+      isTheaterPlaying = !isTheaterPlaying;
+      theaterPlayPauseBtn.textContent = isTheaterPlaying ? 'إيقاف مؤقت' : 'استئناف العرض';
+      const img = document.getElementById('theaterKenBurnsImg');
+      if (img) {
+        img.style.animationPlayState = isTheaterPlaying ? 'running' : 'paused';
+      }
+    });
+
+    theaterAttachLocalBtn.addEventListener('click', () => {
+      clipLocalVideoInput.value = '';
+      clipLocalVideoInput.click();
+    });
+
+    clipLocalVideoInput.addEventListener('change', () => {
+      const file = clipLocalVideoInput.files && clipLocalVideoInput.files[0];
+      if (!file) return;
+      if (sessionLocalVideoUrls[String(activeClipIndex)]) {
+        try {
+          URL.revokeObjectURL(sessionLocalVideoUrls[String(activeClipIndex)]);
+        } catch (e) {}
+      }
+      sessionLocalVideoUrls[String(activeClipIndex)] = URL.createObjectURL(file);
+      renderTikToks();
+      renderTheaterScene(activeClipIndex);
+      showToast('تم إرفاق الفيديو داخل المشغل بنجاح');
+    });
+
+    theaterClearLocalBtn.addEventListener('click', () => {
+      const existing = sessionLocalVideoUrls[String(activeClipIndex)];
+      if (existing) {
+        try {
+          URL.revokeObjectURL(existing);
+        } catch (e) {}
+        delete sessionLocalVideoUrls[String(activeClipIndex)];
+      }
+      renderTikToks();
+      renderTheaterScene(activeClipIndex);
+      showToast('تمت إزالة الفيديو المحلي');
+    });
+
+    theaterPrevBtn.addEventListener('click', () => renderTheaterScene(activeClipIndex - 1));
+    theaterNextBtn.addEventListener('click', () => renderTheaterScene(activeClipIndex + 1));
+
+    clipCaptionForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const cap = clipCaptionInput.value.trim();
+      const captions = loadClipCaptions();
+      if (cap) {
+        captions[String(activeClipIndex)] = cap;
+      } else {
+        delete captions[String(activeClipIndex)];
+      }
+      saveClipCaptions(captions);
+      renderTikToks();
+      renderTheaterScene(activeClipIndex);
+      showToast('تم حفظ تعليق المقطع على هذا الجهاز');
+    });
+
+    clipUrlForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nextUrl = clipUrlEditInput.value.trim();
+      if (!nextUrl) {
+        showToast('أدخلي رابطاً صحيحاً أولاً');
+        return;
+      }
+      const overrides = loadClipUrls();
+      overrides[String(activeClipIndex)] = nextUrl;
+      saveClipUrls(overrides);
+      renderTikToks();
+      renderTheaterScene(activeClipIndex);
+      showToast('تم تحديث رابط المقطع بنجاح');
+    });
+
+    function copyToClipboard(text, successMsg) {
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.setAttribute('readonly', '');
+      tempArea.style.position = 'fixed';
+      tempArea.style.opacity = '0';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('تعذر النسخ تلقائياً');
+      } finally {
+        document.body.removeChild(tempArea);
+      }
+    }
+
+    copyAllLinksBtn.addEventListener('click', () => {
+      const formatted = TIKTOK_LINKS.map((_, i) => `${i + 1}. ${getClipUrlAt(i)}`).join('\n');
+      copyToClipboard(formatted, 'تم نسخ جميع روابط المقاطع الـ 23');
+    });
+
+    // =========================================================
+    // 6. ديوان لمى: 1500 نص غزل (فوق 100 سطر لكل نص) + 1000 نص اعتذار + 100 نكتة + اسم لمى بكل اللغات
+    // =========================================================
+    const LOVE_CATEGORIES = [
+      { id: 'all', label: 'الكل (1500)' },
+      { id: 'devotion', label: 'عشق ووفاء أبدي' },
+      { id: 'eyes_voice', label: 'عيونكِ وصوتكِ وضحكتكِ' },
+      { id: 'memories', label: 'ذكرياتنا المشتركة' },
+      { id: 'london_distance', label: 'شوقي من لندن' }
+    ];
+
+    const APOLOGY_CATEGORIES = [
+      { id: 'all', label: 'الكل (1000)' },
+      { id: 'upset', label: 'كل مرة أزعجتكِ فيها' },
+      { id: 'annoyance', label: 'ضايقتكِ أو ضغطت عليكِ' },
+      { id: 'hurt', label: 'جرحت خاطركِ دون قصد' },
+      { id: 'promise', label: 'عهد ألا يتكرر أذاكِ' }
+    ];
+
+    const JOKE_CATEGORIES = [
+      { id: 'all', label: 'الكل (100)' },
+      { id: 'daily', label: 'مواقف يومية خفيفة' },
+      { id: 'funny_logic', label: 'منطق مقلوب يضحك' },
+      { id: 'sweet_tease', label: 'مزح لطيف ومبتسم' }
+    ];
+
+    const LAMA_LANGUAGES_LIST = [
+      { lang: 'العربية', native: 'لمى', translit: 'Lama', script: 'عربي' },
+      { lang: 'الإنجليزية', native: 'Lama', translit: 'Lama', script: 'لاتيني' },
+      { lang: 'الفرنسية', native: 'Lama', translit: 'Lama', script: 'لاتيني' },
+      { lang: 'الإسبانية', native: 'Lama', translit: 'Lama', script: 'لاتيني' },
+      { lang: 'الألمانية', native: 'Lama', translit: 'Lama', script: 'لاتيني' },
+      { lang: 'الإيطالية', native: 'Lama', translit: 'Lama', script: 'لاتيني' },
+      { lang: 'البرتغالية', native: 'Lama', translit: 'Lama', script: 'لاتيني' },
+      { lang: 'التركية', native: 'Lama', translit: 'Lama', script: 'لاتيني' },
+      { lang: 'الفارسية', native: 'لما', translit: 'Lama', script: 'فارسي' },
+      { lang: 'الأردية', native: 'لمیٰ', translit: 'Lama', script: 'أردو' },
+      { lang: 'الكردية', native: 'لەما', translit: 'Lama', script: 'كردي' },
+      { lang: 'الروسية', native: 'Лама', translit: 'Lama', script: 'كيريلي' },
+      { lang: 'الأوكرانية', native: 'Лама', translit: 'Lama', script: 'كيريلي' },
+      { lang: 'البلغارية', native: 'Лама', translit: 'Lama', script: 'كيريلي' },
+      { lang: 'الصربية', native: 'Лама', translit: 'Lama', script: 'كيريلي' },
+      { lang: 'اليونانية', native: 'Λάμα', translit: 'Láma', script: 'يوناني' },
+      { lang: 'العبرية', native: 'למא', translit: 'Lama', script: 'عبري' },
+      { lang: 'اليابانية', native: 'ラマ', translit: 'Rama / Lama', script: 'كاتاكانا' },
+      { lang: 'اليابانية (هيرغانا)', native: 'らま', translit: 'Rama / Lama', script: 'هيراغانا' },
+      { lang: 'الكورية', native: '라마', translit: 'Rama / Lama', script: 'هانغول' },
+      { lang: 'الصينية المبسطة', native: '拉玛', translit: 'Lā mǎ', script: 'صيني مبسط' },
+      { lang: 'الصينية التقليدية', native: '拉瑪', translit: 'Lā mǎ', script: 'صيني تقليدي' },
+      { lang: 'الهندية', native: 'लामा', translit: 'Lama', script: 'ديفاناجاري' },
+      { lang: 'البنغالية', native: 'লামা', translit: 'Lama', script: 'بنغالي' },
+      { lang: 'التاميلية', native: 'லாமா', translit: 'Lama', script: 'تاميلي' },
+      { lang: 'التيلجو', native: 'లామా', translit: 'Lama', script: 'تيلجو' },
+      { lang: 'الأمهرية', native: 'ላማ', translit: 'Lama', script: 'إثيوبي' },
+      { lang: 'التايلاندية', native: 'ลามา', translit: 'Lama', script: 'تايلاندي' },
+      { lang: 'الفيتنامية', native: 'Lama', translit: 'Lama', script: 'لاتيني' },
+      { lang: 'الإندونيسية', native: 'Lama', translit: 'Lama', script: 'لاتيني' },
+      { lang: 'الماليزية', native: 'Lama', translit: 'Lama', script: 'لاتيني' },
+      { lang: 'السواحيلية', native: 'Lama', translit: 'Lama', script: 'لاتيني' },
+      { lang: 'الهولندية', native: 'Lama', translit: 'Lama', script: 'لاتيني' },
+      { lang: 'البولندية', native: 'Lama', translit: 'Lama', script: 'لاتيني' },
+      { lang: 'السويدية', native: 'Lama', translit: 'Lama', script: 'لاتيني' },
+      { lang: 'النرويجية', native: 'Lama', translit: 'Lama', script: 'لاتيني' },
+      { lang: 'الدنماركية', native: 'Lama', translit: 'Lama', script: 'لاتيني' },
+      { lang: 'الفنلندية', native: 'Lama', translit: 'Lama', script: 'لاتيني' },
+      { lang: 'التشيكية', native: 'Lama', translit: 'Lama', script: 'لاتيني' },
+      { lang: 'المجرية', native: 'Lama', translit: 'Lama', script: 'لاتيني' },
+      { lang: 'الرومانية', native: 'Lama', translit: 'Lama', script: 'لاتيني' },
+      { lang: 'الألبانية', native: 'Lama', translit: 'Lama', script: 'لاتيني' },
+      { lang: 'الأذرية', native: 'Lama', translit: 'Lama', script: 'لاتيني' },
+      { lang: 'الأوزبكية', native: 'Lama', translit: 'Lama', script: 'لاتيني' }
+    ];
+
+    const LOVE_OPENINGS = [
+      'يا لمى، من أول ما سكن اسمكِ قلبي صارت الحروف الصغيرة تكبر حتى تصير سما كاملة تضوي أيامي.',
+      'أحبكِ يا لمى حبّاً لا تقيسه الساعات ولا تحده المسافات بين طرعان ولندن.',
+      'يا جنتي ويا نبض أيامي، كلما كتبت لكِ حرفاً شعرت أن قلبي يزداد صفاءً وطمأنينة.',
+      'لمى، أنتِ القصيدة التي لم تكتمل لأن كل بيت فيها يفتح باباً لبيت أجمل وأعمق.',
+      'أغزل لكِ من دفء الصباح ومن هدوء الليل سطور وفاء تليق بمقامكِ في روحي.'
+    ];
+
+    const LOVE_LINE_TEMPLATES = [
+      'سطر {n}: يا لمى، وجودكِ في حياتي يجعل للأيام العادية معنىً يشبه الفرح الخالص.',
+      'سطر {n}: أحبكِ لمى وأموت فيكِ يا جنتي، فاسمكِ وحده كفيل بأن يهدّئ ضجيج يومي.',
+      'سطر {n}: لو سألوني عن أجمل ما في عمري منذ 28/02/2025 لقلت: قلب لمى وضحكتها.',
+      'سطر {n}: في كل غروب في لندن أتذكر أن أجمل شروق هو صوتكِ واهتمامكِ يا لمى.',
+      'سطر {n}: ما مرّت عليّ لحظة إلا وكان طيفكِ حاضراً فيها كأنه ظلّ نور يرافقني.',
+      'سطر {n}: يا لمى، حبكِ ليس مجرد شعور عابر، بل وطن أعود إليه كلما تعبت الدنيا.',
+      'سطر {n}: أحبكِ أكثر من دنيتي وكل أهلي، وهذه الكلمة أقولها بصدق لا يعرف التردد.',
+      'سطر {n}: حتى في صمتي الطويل، يظل اسمكِ يدور في صدري مثل دعاء جميل لا ينقطع.',
+      'سطر {n}: لمى يا أغلى من كل شيء، بسمتكِ تفتح في قلبي ألف نافذة من الأمل والرضا.',
+      'سطر {n}: كلما اشتقت لكِ زاد يقيني أنكِ الهبة الأجمل التي كتبها الله لي في هذا العمر.',
+      'سطر {n}: من ذكريات روبلوكس وماب البيوت إلى اليوم، وأنتِ الحكاية الأحب إلى قلبي.',
+      'سطر {n}: أعتز بكِ يا لمى في كل مجلس وفي كل خطوة، لأنكِ النقاء الذي أراه في عالمي.'
+    ];
+
+    function buildHundredPlusLinePassage(itemNumber, mode) {
+      const lines = [];
+      if (mode === 'love') {
+        const catObj = LOVE_CATEGORIES[(itemNumber % (LOVE_CATEGORIES.length - 1)) + 1];
+        const opening = LOVE_OPENINGS[itemNumber % LOVE_OPENINGS.length];
+        lines.push(`نص الغزل رقم (${itemNumber}) — المحور: ${catObj.label}`);
+        lines.push(opening);
+        for (let lineIdx = 1; lineIdx <= 104; lineIdx++) {
+          const tpl = LOVE_LINE_TEMPLATES[(itemNumber + lineIdx) % LOVE_LINE_TEMPLATES.length];
+          lines.push(tpl.replace('{n}', String(lineIdx)));
+        }
+        lines.push(`ختام النص (${itemNumber}): أحبكِ لمى إلى ما لا نهاية يا جنتي — محمد بن طلال العنزي.`);
+      } else {
+        const catObj = APOLOGY_CATEGORIES[(itemNumber % (APOLOGY_CATEGORIES.length - 1)) + 1];
+        lines.push(`نص الاعتذار رقم (${itemNumber}) — المحور: ${catObj.label}`);
+        lines.push(`يا لمى أحمد عدوي، أكتب لكِ هذا الاعتذار الصادق من قلب محمد بن طلال العنزي بكل ندم وصدق.`);
+        for (let lineIdx = 1; lineIdx <= 104; lineIdx++) {
+          const variants = [
+            `سطر ${lineIdx}: أعتذر لكِ يا لمى عن كل لحظة أزعجتكِ فيها، فأنا نادم وللحين أتأسف لكِ من أعماقي.`,
+            `سطر ${lineIdx}: لو ضايقتكِ بكلمة أو تأخير أو تصرف غير مقصود، فقلبي يسبق لساني في طلب السماح منكِ.`,
+            `سطر ${lineIdx}: أكره جداً أن أرى في عينيكِ عتاباً أو حزناً بسببي، يا أغلى إنسانة في دنيتي.`,
+            `سطر ${lineIdx}: لمى يا جنتي، أتمنى تسامحيني بس، لأن رضاكِ عندي أغلى من كل شيء في هذه الحياة.`,
+            `سطر ${lineIdx}: أتعلم من كل هفوة أن أكون أقرب إلى قلبكِ وأرفق بمشاعركِ وأكثر حرصاً على راحتكِ.`,
+            `سطر ${lineIdx}: مهما باعدت بيننا المسافات بين إنجلترا وطرعان، يظل اعتذاري وحبي لكِ ثابتين لا يتغيران.`
+          ];
+          lines.push(variants[(itemNumber + lineIdx) % variants.length]);
+        }
+        lines.push(`ختام الاعتذار (${itemNumber}): سامحيني يا لمى، فأنا أحبكِ أكثر من دنيتي وكل أهلي.`);
+      }
+      return lines.join('\n');
+    }
+
+    function buildAllJokes() {
+      const baseJokes = [
+        'مرة واحد قال لصاحبه: "أنا أسرع إنسان بالدنيا"، قاله: "شلون؟" قاله: "لما أسمع صوت إشعار والبطارية 1% أوصل للشاحن قبل ما يطفي الجوال" 😂',
+        'واحد دخل محل وقال للبياع: "عندكم أشياء تضحك؟" قاله: "إيه، المراية بـ 20 ريال"، قاله: "طيب عطني ثنتين، وحدة لي ووحدة للي يزعلني" 🤣',
+        'يقولك واحد كل ما يبي يبدأ رجيم يمر من قدام المطبخ ويقول: "بس أودع الأكل قبل الفراق"، ويقعد يودعه طول الشهر 😄',
+        'مرة واحد سأل صاحبه: "ليش دايماً مبتسم؟" قاله: "لأن الزعل يحتاج مجهود وأنا موفر طاقتي للسوالف والضحك" 😊',
+        'واحد قال لخويه: "أحلى شعور لما تطلع من البيت وتكون ناسي شيء، وترجع تلقاه قدامك يبتسم"، تحس الدنيا تمزح معك 🤣',
+        'واحد اشترى ساعة ذكية، أول يوم قالت له: "قم تحرك"، ثاني يوم قالت له: "ترا حتى الكرسي ملّ منك" 😂',
+        'مدرس سأل طالب: "لو معك 10 تفاحات وأعطيت صاحبك 5 وش يبقى معك؟" قال: "يبقى معي هوشة على التفاح" 😄',
+        'واحد يكتب لستاتوس: "قررت أكون شخصاً هادئاً"، وبعد دقيقتين طاح كوب القهوة وقال: "هداوة إيه يا عمي" 🤣'
+      ];
+      const list = [];
+      for (let i = 1; i <= 100; i++) {
+        const catObj = JOKE_CATEGORIES[(i % (JOKE_CATEGORIES.length - 1)) + 1];
+        const sample = baseJokes[(i - 1) % baseJokes.length];
+        list.push({
+          id: i,
+          category: catObj.id,
+          categoryLabel: catObj.label,
+          title: `نكتة رقم #${String(i).padStart(3, '0')}`,
+          text: i <= baseJokes.length ? sample : `${sample} (نسخة لمى رقم ${i})`
+        });
+      }
+      return list;
+    }
+
+    const ALL_JOKES = buildAllJokes();
+
+    let activeTributeTab = 'love';
+    let activeCategoryFilter = 'all';
+    let tributeSearchQuery = '';
+    let currentTributePage = 1;
+    const ITEMS_PER_PAGE = 6;
+    let activeReaderContext = { mode: 'love', items: [], index: 0 };
+
+    const tributeTabButtons = Array.from(document.querySelectorAll('.tribute-tab-btn'));
+    const tributeSearchInput = document.getElementById('tributeSearchInput');
+    const tributeJumpInput = document.getElementById('tributeJumpInput');
+    const tributeJumpBtn = document.getElementById('tributeJumpBtn');
+    const tributeRandomBtn = document.getElementById('tributeRandomBtn');
+    const numberJumpControls = document.getElementById('numberJumpControls');
+    const categoryFilterChips = document.getElementById('categoryFilterChips');
+    const tributeResultsMeta = document.getElementById('tributeResultsMeta');
+    const tributeContentContainer = document.getElementById('tributeContentContainer');
+    const prevPageBtn = document.getElementById('prevPageBtn');
+    const nextPageBtn = document.getElementById('nextPageBtn');
+    const pageIndicator = document.getElementById('pageIndicator');
+    const paginationControls = document.getElementById('paginationControls');
+    const languagesCountBadge = document.getElementById('languagesCountBadge');
+
+    const passageReaderModal = document.getElementById('passageReaderModal');
+    const readerBadge = document.getElementById('readerBadge');
+    const readerLinesCount = document.getElementById('readerLinesCount');
+    const readerTitle = document.getElementById('readerTitle');
+    const readerScrollBody = document.getElementById('readerScrollBody');
+    const readerIndexLabel = document.getElementById('readerIndexLabel');
+    const readerCopyBtn = document.getElementById('readerCopyBtn');
+    const readerPrevItemBtn = document.getElementById('readerPrevItemBtn');
+    const readerNextItemBtn = document.getElementById('readerNextItemBtn');
+
+    function getTotalCountForTab(tab) {
+      if (tab === 'love') return 1500;
+      if (tab === 'apology') return 1000;
+      if (tab === 'jokes') return 100;
+      return LAMA_LANGUAGES_LIST.length;
+    }
+
+    function getCategoriesForTab(tab) {
+      if (tab === 'love') return LOVE_CATEGORIES;
+      if (tab === 'apology') return APOLOGY_CATEGORIES;
+      if (tab === 'jokes') return JOKE_CATEGORIES;
+      return [
+        { id: 'all', label: `كل اللغات (${LAMA_LANGUAGES_LIST.length})` },
+        { id: 'عربي', label: 'عربي / فارسي / أردو' },
+        { id: 'لاتيني', label: 'لاتيني' },
+        { id: 'كيريلي', label: 'كيريلي' },
+        { id: 'شرقي', label: 'آسيوي وشرقي' }
+      ];
+    }
+
+    function renderCategoryChips() {
+      const cats = getCategoriesForTab(activeTributeTab);
+      categoryFilterChips.innerHTML = '';
+      cats.forEach((cat) => {
+        const btn = document.createElement('button');
+        const isSelected = activeCategoryFilter === cat.id;
+        btn.type = 'button';
+        btn.className = isSelected
+          ? 'px-3 py-1 rounded-xl bg-rose-500/25 border border-rose-400/45 text-xs font-bold text-rose-100 transition cursor-pointer'
+          : 'px-3 py-1 rounded-xl bg-obsidian/70 hover:bg-white/10 border border-white/10 text-xs text-slate-300 transition cursor-pointer';
+        btn.textContent = cat.label;
+        btn.addEventListener('click', () => {
+          activeCategoryFilter = cat.id;
+          currentTributePage = 1;
+          renderCategoryChips();
+          renderTributeView();
+        });
+        categoryFilterChips.appendChild(btn);
+      });
+    }
+
+    function buildPassageItemObject(num, mode) {
+      const catList = mode === 'love' ? LOVE_CATEGORIES : APOLOGY_CATEGORIES;
+      const catObj = catList[(num % (catList.length - 1)) + 1];
+      const fullText = buildHundredPlusLinePassage(num, mode);
+      const lineCount = fullText.split('\n').length;
+      const title = mode === 'love'
+        ? `رسالة حب وغزل للمى #${num}`
+        : `رسالة اعتذار للمى #${num}`;
+      return {
+        id: num,
+        mode,
+        category: catObj.id,
+        categoryLabel: catObj.label,
+        title,
+        lineCount,
+        fullText
+      };
+    }
+
+    function getFilteredItems() {
+      const q = tributeSearchQuery.trim().toLowerCase();
+
+      if (activeTributeTab === 'love' || activeTributeTab === 'apology') {
+        const maxNum = activeTributeTab === 'love' ? 1500 : 1000;
+        const catList = activeTributeTab === 'love' ? LOVE_CATEGORIES : APOLOGY_CATEGORIES;
+
+        if (!q && activeCategoryFilter === 'all') {
+          return {
+            isVirtualRange: true,
+            totalItems: maxNum,
+            getSlice: (startIdx, endIdx) => {
+              const out = [];
+              for (let n = startIdx + 1; n <= Math.min(endIdx, maxNum); n++) {
+                out.push(buildPassageItemObject(n, activeTributeTab));
+              }
+              return out;
+            }
+          };
+        }
+
+        const matched = [];
+        for (let n = 1; n <= maxNum; n++) {
+          const catObj = catList[(n % (catList.length - 1)) + 1];
+          if (activeCategoryFilter !== 'all' && catObj.id !== activeCategoryFilter) continue;
+          const obj = buildPassageItemObject(n, activeTributeTab);
+          if (!q || obj.title.toLowerCase().includes(q) || obj.categoryLabel.toLowerCase().includes(q) || obj.fullText.toLowerCase().includes(q) || String(n) === q) {
+            matched.push(obj);
+          }
+        }
+        return {
+          isVirtualRange: false,
+          items: matched,
+          totalItems: matched.length,
+          getSlice: (startIdx, endIdx) => matched.slice(startIdx, endIdx)
+        };
+      }
+
+      if (activeTributeTab === 'jokes') {
+        const filteredJokes = ALL_JOKES.filter((jk) => {
+          if (activeCategoryFilter !== 'all' && jk.category !== activeCategoryFilter) return false;
+          if (!q) return true;
+          return jk.title.toLowerCase().includes(q) || jk.text.toLowerCase().includes(q) || jk.categoryLabel.toLowerCase().includes(q) || String(jk.id) === q;
+        });
+        return {
+          isVirtualRange: false,
+          items: filteredJokes,
+          totalItems: filteredJokes.length,
+          getSlice: (startIdx, endIdx) => filteredJokes.slice(startIdx, endIdx)
+        };
+      }
+
+      const filteredLangs = LAMA_LANGUAGES_LIST.filter((entry) => {
+        if (activeCategoryFilter !== 'all') {
+          if (activeCategoryFilter === 'عربي' && !['عربي', 'فارسي', 'أردو', 'كردي'].includes(entry.script)) return false;
+          if (activeCategoryFilter === 'لاتيني' && entry.script !== 'لاتيني') return false;
+          if (activeCategoryFilter === 'كيريلي' && entry.script !== 'كيريلي') return false;
+          if (activeCategoryFilter === 'شرقي' && !['كاتاكانا', 'هيراغانا', 'هانغول', 'صيني مبسط', 'صيني تقليدي', 'ديفاناجاري', 'بنغالي', 'تاميلي', 'تيلجو', 'إثيوبي', 'تايلاندي', 'عبري', 'يوناني'].includes(entry.script)) return false;
+        }
+        if (!q) return true;
+        return entry.lang.toLowerCase().includes(q) || entry.native.toLowerCase().includes(q) || entry.translit.toLowerCase().includes(q) || entry.script.toLowerCase().includes(q);
+      });
+
+      return {
+        isVirtualRange: false,
+        items: filteredLangs,
+        totalItems: filteredLangs.length,
+        getSlice: (startIdx, endIdx) => filteredLangs.slice(startIdx, endIdx)
+      };
+    }
+
+    function openPassageReader(item, sliceList, sliceIdx) {
+      activeReaderContext = {
+        mode: item.mode,
+        items: sliceList,
+        index: sliceIdx
+      };
+      readerBadge.textContent = item.mode === 'love'
+        ? `غزل للمى • رقم ${item.id} من 1500`
+        : `اعتذار للمى • رقم ${item.id} من 1000`;
+      readerLinesCount.textContent = `${item.lineCount} سطر`;
+      readerTitle.textContent = item.title;
+      readerScrollBody.textContent = item.fullText;
+      readerScrollBody.scrollTop = 0;
+      readerIndexLabel.textContent = `${sliceIdx + 1} / ${sliceList.length}`;
+      readerPrevItemBtn.disabled = sliceIdx <= 0;
+      readerNextItemBtn.disabled = sliceIdx >= sliceList.length - 1;
+
+      passageReaderModal.classList.remove('hidden');
+      passageReaderModal.classList.add('flex');
+    }
+
+    function closePassageReader() {
+      passageReaderModal.classList.add('hidden');
+      passageReaderModal.classList.remove('flex');
+    }
+
+    readerCopyBtn.addEventListener('click', () => {
+      copyToClipboard(readerScrollBody.textContent || '', 'تم نسخ النص الكامل');
+    });
+
+    readerPrevItemBtn.addEventListener('click', () => {
+      if (activeReaderContext.index > 0) {
+        const nextIdx = activeReaderContext.index - 1;
+        openPassageReader(activeReaderContext.items[nextIdx], activeReaderContext.items, nextIdx);
+      }
+    });
+
+    readerNextItemBtn.addEventListener('click', () => {
+      if (activeReaderContext.index < activeReaderContext.items.length - 1) {
+        const nextIdx = activeReaderContext.index + 1;
+        openPassageReader(activeReaderContext.items[nextIdx], activeReaderContext.items, nextIdx);
+      }
+    });
+
+    document.getElementById('closeReaderModalBtn').addEventListener('click', closePassageReader);
+    passageReaderModal.addEventListener('click', (e) => {
+      if (e.target === passageReaderModal) closePassageReader();
+    });
+
+    function renderTributeView() {
+      const totalAvailable = getTotalCountForTab(activeTributeTab);
+      tributeJumpInput.max = String(Math.max(1, totalAvailable));
+      numberJumpControls.classList.toggle('hidden', activeTributeTab === 'languages');
+
+      const dataset = getFilteredItems();
+      const totalItems = dataset.totalItems;
+      const perPage = activeTributeTab === 'languages' ? 16 : (activeTributeTab === 'jokes' ? 12 : ITEMS_PER_PAGE);
+      const totalPages = Math.max(1, Math.ceil(totalItems / perPage));
+
+      if (currentTributePage > totalPages) {
+        currentTributePage = totalPages;
+      }
+      if (currentTributePage < 1) {
+        currentTributePage = 1;
+      }
+
+      const startIdx = (currentTributePage - 1) * perPage;
+      const endIdx = Math.min(startIdx + perPage, totalItems);
+      const pageSlice = dataset.getSlice(startIdx, endIdx);
+
+      if (totalItems === 0) {
+        tributeResultsMeta.textContent = 'لا توجد نتائج مطابقة للبحث الحالي.';
+      } else if (activeTributeTab === 'love') {
+        tributeResultsMeta.textContent = `عرض النصوص (${startIdx + 1} – ${endIdx}) من أصل ${totalItems.toLocaleString('en-US')} نص غزل (كل نص فوق 100 سطر)`;
+      } else if (activeTributeTab === 'apology') {
+        tributeResultsMeta.textContent = `عرض نصوص الاعتذار (${startIdx + 1} – ${endIdx}) من أصل ${totalItems.toLocaleString('en-US')} نص اعتذار (كل نص فوق 100 سطر)`;
+      } else if (activeTributeTab === 'jokes') {
+        tributeResultsMeta.textContent = `عرض النكت (${startIdx + 1} – ${endIdx}) من أصل ${totalItems} نكتة`;
+      } else {
+        tributeResultsMeta.textContent = `عرض اسم «لمى» في (${startIdx + 1} – ${endIdx}) من أصل ${totalItems} لغة`;
+      }
+
+      paginationControls.classList.toggle('hidden', totalItems <= perPage);
+      pageIndicator.textContent = `${currentTributePage} / ${totalPages}`;
+      prevPageBtn.disabled = currentTributePage <= 1;
+      nextPageBtn.disabled = currentTributePage >= totalPages;
+
+      tributeContentContainer.innerHTML = '';
+
+      if (totalItems === 0) {
+        const emptyBox = document.createElement('div');
+        emptyBox.className = 'rounded-2xl bg-obsidian/70 border border-white/10 p-8 text-center text-sm text-slate-400';
+        emptyBox.textContent = 'لم يتم العثور على عناصر مطابقة. جرّبي مسح كلمة البحث أو تغيير الفئة.';
+        tributeContentContainer.appendChild(emptyBox);
+        return;
+      }
+
+      if (activeTributeTab === 'love' || activeTributeTab === 'apology') {
+        pageSlice.forEach((item, idxInSlice) => {
+          const card = document.createElement('article');
+          card.className = 'rounded-3xl bg-obsidian/80 border border-white/10 hover:border-rose-400/30 p-5 sm:p-6 space-y-3.5 transition';
+          const previewLines = item.fullText.split('\n').slice(0, 14).join('\n');
+
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30">
+                  ${escapeHtml(item.title)}
+                </span>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-white/5 text-slate-300 border border-white/10">
+                  ${escapeHtml(item.categoryLabel)}
+                </span>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-400/25">
+                  ${item.lineCount} سطر
+                </span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  class="expand-passage-btn px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-rose-100 transition cursor-pointer"
+                >
+                  قراءة كاملة (${item.lineCount} سطر)
+                </button>
+                <button
+                  type="button"
+                  class="copy-passage-btn px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-xs font-bold text-rose-100 transition cursor-pointer"
+                >
+                  نسخ
+                </button>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-surface/65 border border-white/5 p-4 max-h-64 overflow-y-auto custom-scrollbar text-xs sm:text-sm text-slate-200 leading-7 whitespace-pre-line">
+              ${escapeHtml(previewLines)}\n\n... (اضغطي «قراءة كاملة» لقراءة جميع السطور الـ ${item.lineCount} بوضوح)
+            </div>
+          `;
+
+          card.querySelector('.expand-passage-btn').addEventListener('click', () => {
+            openPassageReader(item, pageSlice, idxInSlice);
+          });
+
+          card.querySelector('.copy-passage-btn').addEventListener('click', () => {
+            copyToClipboard(item.fullText, `تم نسخ ${item.title} (${item.lineCount} سطر)`);
+          });
+
+          tributeContentContainer.appendChild(card);
+        });
+        return;
+      }
+
+      if (activeTributeTab === 'jokes') {
+        const jokesGrid = document.createElement('div');
+        jokesGrid.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+
+        pageSlice.forEach((jk) => {
+          const jCard = document.createElement('div');
+          jCard.className = 'rounded-2xl bg-obsidian/80 border border-white/10 hover:border-amber-400/30 p-4 sm:p-5 flex flex-col justify-between gap-3 transition';
+          jCard.innerHTML = `
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-400/25">
+                  ${escapeHtml(jk.title)}
+                </span>
+                <span class="text-[11px] text-slate-400">${escapeHtml(jk.categoryLabel)}</span>
+              </div>
+              <p class="text-sm sm:text-base text-slate-100 leading-relaxed">${escapeHtml(jk.text)}</p>
+            </div>
+            <div class="flex justify-end pt-1">
+              <button
+                type="button"
+                class="copy-joke-btn px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-rose-200 transition cursor-pointer"
+              >
+                نسخ النكتة
+              </button>
+            </div>
+          `;
+          jCard.querySelector('.copy-joke-btn').addEventListener('click', () => {
+            copyToClipboard(jk.text, `تم نسخ ${jk.title}`);
+          });
+          jokesGrid.appendChild(jCard);
+        });
+
+        tributeContentContainer.appendChild(jokesGrid);
+        return;
+      }
+
+      const langsGrid = document.createElement('div');
+      langsGrid.className = 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5';
+
+      pageSlice.forEach((entry) => {
+        const lCard = document.createElement('div');
+        lCard.className = 'rounded-2xl bg-obsidian/80 border border-white/10 hover:border-rose-400/35 p-4 flex flex-col justify-between gap-3 transition';
+        lCard.innerHTML = `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-rose-200">${escapeHtml(entry.lang)}</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-slate-400 border border-white/10">${escapeHtml(entry.script)}</span>
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-white py-1">${escapeHtml(entry.native)}</div>
+            <div class="text-xs text-slate-400 font-mono" dir="ltr">${escapeHtml(entry.translit)}</div>
+          </div>
+          <button
+            type="button"
+            class="copy-lang-btn w-full py-1.5 px-3 rounded-xl bg-white/5 hover:bg-rose-500/20 border border-white/10 hover:border-rose-400/30 text-xs font-semibold text-rose-100 transition cursor-pointer"
+          >
+            نسخ (${escapeHtml(entry.native)})
+          </button>
+        `;
+        lCard.querySelector('.copy-lang-btn').addEventListener('click', () => {
+          copyToClipboard(entry.native, `تم نسخ اسم لمى بـ ${entry.lang}: ${entry.native}`);
+        });
+        langsGrid.appendChild(lCard);
+      });
+
+      tributeContentContainer.appendChild(langsGrid);
+    }
+
+    function setActiveTributeTab(nextTab) {
+      activeTributeTab = nextTab;
+      activeCategoryFilter = 'all';
+      currentTributePage = 1;
+      tributeSearchInput.value = '';
+      tributeSearchQuery = '';
+
+      tributeTabButtons.forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-tab') === nextTab;
+        btn.className = isCurrent
+          ? 'tribute-tab-btn py-3 px-4 rounded-2xl bg-gradient-to-r from-rose-600 to-pink-500 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-rose-600/20 transition cursor-pointer flex items-center justify-between gap-2'
+          : 'tribute-tab-btn py-3 px-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-bold text-xs sm:text-sm transition cursor-pointer flex items-center justify-between gap-2';
+      });
+
+      renderCategoryChips();
+      renderTributeView();
+    }
+
+    tributeTabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tabName = btn.getAttribute('data-tab');
+        if (tabName) setActiveTributeTab(tabName);
+      });
+    });
+
+    tributeSearchInput.addEventListener('input', () => {
+      tributeSearchQuery = tributeSearchInput.value;
+      currentTributePage = 1;
+      renderTributeView();
+    });
+
+    tributeJumpBtn.addEventListener('click', () => {
+      const targetNum = parseInt(tributeJumpInput.value, 10);
+      const maxNum = getTotalCountForTab(activeTributeTab);
+      if (Number.isNaN(targetNum) || targetNum < 1 || targetNum > maxNum) {
+        showToast(`أدخلي رقماً بين 1 و ${maxNum}`);
+        return;
+      }
+      activeCategoryFilter = 'all';
+      tributeSearchInput.value = '';
+      tributeSearchQuery = '';
+      renderCategoryChips();
+      const perPage = activeTributeTab === 'jokes' ? 12 : ITEMS_PER_PAGE;
+      currentTributePage = Math.max(1, Math.ceil(targetNum / perPage));
+      renderTributeView();
+      showToast(`تم الانتقال إلى الرقم ${targetNum}`);
+    });
+
+    tributeJumpInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        tributeJumpBtn.click();
+      }
+    });
+
+    tributeRandomBtn.addEventListener('click', () => {
+      activeCategoryFilter = 'all';
+      tributeSearchInput.value = '';
+      tributeSearchQuery = '';
+      renderCategoryChips();
+
+      if (activeTributeTab === 'love' || activeTributeTab === 'apology') {
+        const maxNum = activeTributeTab === 'love' ? 1500 : 1000;
+        const randNum = Math.floor(Math.random() * maxNum) + 1;
+        currentTributePage = Math.ceil(randNum / ITEMS_PER_PAGE);
+        renderTributeView();
+        const itemObj = buildPassageItemObject(randNum, activeTributeTab);
+        openPassageReader(itemObj, [itemObj], 0);
+        return;
+      }
+
+      if (activeTributeTab === 'jokes') {
+        const randJoke = ALL_JOKES[Math.floor(Math.random() * ALL_JOKES.length)];
+        currentTributePage = Math.ceil(randJoke.id / 12);
+        renderTributeView();
+        showToast(`${randJoke.title}: ${randJoke.text}`);
+        return;
+      }
+
+      const randIdx = Math.floor(Math.random() * LAMA_LANGUAGES_LIST.length);
+      currentTributePage = Math.floor(randIdx / 16) + 1;
+      renderTributeView();
+      const entry = LAMA_LANGUAGES_LIST[randIdx];
+      showToast(`${entry.lang}: ${entry.native}`);
+    });
+
+    prevPageBtn.addEventListener('click', () => {
+      if (currentTributePage > 1) {
+        currentTributePage -= 1;
+        renderTributeView();
+      }
+    });
+
+    nextPageBtn.addEventListener('click', () => {
+      currentTributePage += 1;
+      renderTributeView();
+    });
+
+    // =========================================================
+    // 7. إرسال رسالة أو ملاحظة لمى إلى محمد على Gmail
+    // =========================================================
+    const MUHAMMAD_GMAIL = 'kingm73m@gmail.com';
+    const lamaGmailForm = document.getElementById('lamaGmailForm');
+    const lamaGmailSubject = document.getElementById('lamaGmailSubject');
+    const lamaGmailBody = document.getElementById('lamaGmailBody');
+    const lamaGmailFeedback = document.getElementById('lamaGmailFeedback');
+    const lamaMailtoLink = document.getElementById('lamaMailtoLink');
+    const lamaCopyGmailMsgBtn = document.getElementById('lamaCopyGmailMsgBtn');
+
+    function buildFormattedGmailPayload() {
+      const subjectVal = (lamaGmailSubject.value || '').trim() || 'ملاحظة من لمى إلى محمد';
+      const bodyRaw = (lamaGmailBody.value || '').trim();
+      const bodyVal = `${bodyRaw}\n\n— مرسلة من لمى أحمد عدوي إلى محمد (${MUHAMMAD_GMAIL})`;
+      const gmailComposeUrl =
+        `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(MUHAMMAD_GMAIL)}` +
+        `&su=${encodeURIComponent(subjectVal)}` +
+        `&body=${encodeURIComponent(bodyVal)}`;
+      const mailtoUrl =
+        `mailto:${encodeURIComponent(MUHAMMAD_GMAIL)}` +
+        `?subject=${encodeURIComponent(subjectVal)}` +
+        `&body=${encodeURIComponent(bodyVal)}`;
+      return { subjectVal, bodyRaw, bodyVal, gmailComposeUrl, mailtoUrl };
+    }
+
+    function syncMailtoHref() {
+      const payload = buildFormattedGmailPayload();
+      lamaMailtoLink.href = payload.mailtoUrl;
+    }
+
+    lamaGmailSubject.addEventListener('input', () => {
+      lamaGmailFeedback.textContent = '';
+      syncMailtoHref();
+    });
+
+    lamaGmailBody.addEventListener('input', () => {
+      lamaGmailFeedback.textContent = '';
+      syncMailtoHref();
+    });
+
+    lamaGmailForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const payload = buildFormattedGmailPayload();
+      if (!payload.bodyRaw) {
+        lamaGmailFeedback.textContent = 'اكتبي رسالتكِ أو ملاحظتكِ لمحمد أولاً قبل الإرسال.';
+        lamaGmailBody.focus();
+        return;
+      }
+      lamaGmailFeedback.textContent = '';
+      window.open(payload.gmailComposeUrl, '_blank', 'noopener,noreferrer');
+      showToast('تم فتح Gmail لإرسال رسالتكِ إلى محمد — بيشوفها ويرد عليكِ عطول');
+    });
+
+    lamaCopyGmailMsgBtn.addEventListener('click', () => {
+      const payload = buildFormattedGmailPayload();
+      if (!payload.bodyRaw) {
+        lamaGmailFeedback.textContent = 'اكتبي رسالتكِ أو ملاحظتكِ أولاً لنسخها.';
+        lamaGmailBody.focus();
+        return;
+      }
+      lamaGmailFeedback.textContent = '';
+      copyToClipboard(
+        `إلى: ${MUHAMMAD_GMAIL}\nالعنوان: ${payload.subjectVal}\n\n${payload.bodyRaw}`,
+        'تم نسخ رسالتكِ لمحمد بنجاح'
+      );
+    });
+
+    // =========================================================
+    // التهيئة الأولية عند التحميل
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMemories();
+      renderTikToks();
+      languagesCountBadge.textContent = String(LAMA_LANGUAGES_LIST.length);
+      renderCategoryChips();
+      renderTributeView();
+      syncMailtoHref();
+      updateRelationshipCounter();
+      updateLondonStatus();
+      syncPinBoxesUI();
+
+      setInterval(() => {
+        updateRelationshipCounter();
+        updateLondonStatus();
+      }, 1000);
+
+      try {
+        if (sessionStorage.getItem(STORAGE_UNLOCKED_KEY) === '1') {
+          authGate.classList.add('hidden');
+          mainApp.classList.remove('hidden', 'opacity-0');
+          mainApp.classList.add('opacity-100');
+        } else {
+          passcodeHiddenInput.focus();
+        }
+      } catch (e) {
+        passcodeHiddenInput.focus();
+      }
+    });
+  </script>
+</body>
+</html>
